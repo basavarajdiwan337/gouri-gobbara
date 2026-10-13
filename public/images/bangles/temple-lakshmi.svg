@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <radialGradient id="gold-metal" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="30%" stop-color="#E5C158"/>
+      <stop offset="65%" stop-color="#B8860B"/>
+      <stop offset="90%" stop-color="#8B6508"/>
+      <stop offset="100%" stop-color="#5B4205"/>
+    </radialGradient>
+    <radialGradient id="ruby-gem" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF6B81"/>
+      <stop offset="40%" stop-color="#C70039"/>
+      <stop offset="85%" stop-color="#7B001E"/>
+      <stop offset="100%" stop-color="#4A0012"/>
+    </radialGradient>
+    <radialGradient id="emerald-gem" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="45%" stop-color="#00B894"/>
+      <stop offset="85%" stop-color="#064E3B"/>
+      <stop offset="100%" stop-color="#022C22"/>
+    </radialGradient>
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4A0E17" stop-opacity="0.15"/>
+      <stop offset="70%" stop-color="#6B1724" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#FAF8F5" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="jewelry-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#3B0911" flood-opacity="0.25"/>
+    </filter>
+    <filter id="gem-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#D4AF37" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="600" fill="#FAF8F5"/>
+  <circle cx="300" cy="300" r="260" fill="url(#bg-glow)"/>
+  
+  <!-- Outer Filigree Halo -->
+  <circle cx="300" cy="300" r="235" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.6"/>
+  <circle cx="300" cy="300" r="245" fill="none" stroke="#6B1724" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- Main Bangle Ring Body -->
+  <g filter="url(#jewelry-shadow)">
+    <!-- Base outer edge -->
+    <circle cx="300" cy="300" r="210" fill="none" stroke="url(#gold-metal)" stroke-width="38"/>
+    <!-- Antique inner bevel -->
+    <circle cx="300" cy="300" r="191" fill="none" stroke="#664608" stroke-width="2"/>
+    <circle cx="300" cy="300" r="229" fill="none" stroke="#FFF3B0" stroke-width="1.5" opacity="0.8"/>
+  </g>
+
+  <!-- Embossed Temple Motif Beads around perimeter -->
+  <g>
+    <!-- Repeat 24 decorative round beads -->
+    <circle cx="300" cy="90" r="7" fill="url(#gold-metal)"/>
+    <circle cx="354" cy="97" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="405" cy="118" r="7" fill="url(#gold-metal)"/>
+    <circle cx="449" cy="151" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="482" cy="195" r="7" fill="url(#gold-metal)"/>
+    <circle cx="503" cy="246" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="510" cy="300" r="7" fill="url(#gold-metal)"/>
+    <circle cx="503" cy="354" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="482" cy="405" r="7" fill="url(#gold-metal)"/>
+    <circle cx="449" cy="449" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="405" cy="482" r="7" fill="url(#gold-metal)"/>
+    <circle cx="354" cy="503" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="300" cy="510" r="7" fill="url(#gold-metal)"/>
+    <circle cx="246" cy="503" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="195" cy="482" r="7" fill="url(#gold-metal)"/>
+    <circle cx="151" cy="449" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="118" cy="405" r="7" fill="url(#gold-metal)"/>
+    <circle cx="97" cy="354" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="90" cy="300" r="7" fill="url(#gold-metal)"/>
+    <circle cx="97" cy="246" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="118" cy="195" r="7" fill="url(#gold-metal)"/>
+    <circle cx="151" cy="151" r="7" fill="url(#ruby-gem)"/>
+    <circle cx="195" cy="118" r="7" fill="url(#gold-metal)"/>
+    <circle cx="246" cy="97" r="7" fill="url(#ruby-gem)"/>
+  </g>
+
+  <!-- Carved Temple Arch & Goddess Centerpiece in Front View -->
+  <g transform="translate(300, 300)" filter="url(#jewelry-shadow)">
+    <!-- Center Lakshmi Temple Medallion Shield -->
+    <rect x="-42" y="-140" width="84" height="65" rx="10" fill="url(#gold-metal)" stroke="#FFEAA7" stroke-width="2"/>
+    <path d="M -30 -140 Q 0 -170 30 -140 Z" fill="url(#gold-metal)" stroke="#FFEAA7" stroke-width="2"/>
+    <circle cx="0" cy="-148" r="7" fill="url(#ruby-gem)"/>
+    
+    <!-- Stylized Lakshmi seated silhouette carving -->
+    <ellipse cx="0" cy="-115" rx="16" ry="14" fill="#664608" opacity="0.7"/>
+    <circle cx="0" cy="-123" r="7" fill="#E5C158"/>
+    <!-- Lotus base -->
+    <path d="M -18 -98 Q 0 -92 18 -98 Q 0 -88 -18 -98 Z" fill="url(#ruby-gem)"/>
+    
+    <!-- Side peacock accents -->
+    <path d="M -42 -125 C -65 -130 -80 -115 -75 -95 C -70 -75 -45 -90 -42 -100 Z" fill="url(#gold-metal)" stroke="#664608" stroke-width="1"/>
+    <circle cx="-62" cy="-108" r="4" fill="url(#emerald-gem)"/>
+    <path d="M 42 -125 C 65 -130 80 -115 75 -95 C 70 -75 45 -90 42 -100 Z" fill="url(#gold-metal)" stroke="#664608" stroke-width="1"/>
+    <circle cx="62" cy="-108" r="4" fill="url(#emerald-gem)"/>
+
+    <!-- Screw-lock hinge clasp -->
+    <rect x="-8" y="185" width="16" height="26" rx="4" fill="url(#gold-metal)" stroke="#FFEAA7" stroke-width="1.5"/>
+    <circle cx="0" cy="198" r="3.5" fill="url(#ruby-gem)"/>
+  </g>
+
+  <!-- Subtle Light Sparkles -->
+  <path d="M 380 180 L 385 170 L 390 180 L 400 185 L 390 190 L 385 200 L 380 190 L 370 185 Z" fill="#FFFDF0" filter="url(#gem-glow)"/>
+  <path d="M 180 370 L 184 362 L 188 370 L 196 374 L 188 378 L 184 386 L 180 378 L 172 374 Z" fill="#FFFDF0" filter="url(#gem-glow)"/>
+</svg>

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "jb-1791916139648",
+    "code": "JB-SLK-290",
+    "name": "Rhinestone Wave Pattern",
+    "subtitle": "Rhinestone Wave Pattern Bangles",
+    "category": "bridal-sets",
+    "categoryName": "Festive Silk Stacks",
+    "originalPrice": 2200,
+    "discountedPrice": 1668,
+    "discountPercent": 24,
+    "rating": 5,
+    "reviewCount": 12,
+    "sizes": [
+      "2.4",
+      "2.8",
+      "2.6"
+    ],
+    "image": "/images/products/1791916139636_images4.jpg",
+    "galleryImages": [
+      "/images/products/1791916139636_images4.jpg"
+    ],
+    "description": "Rhinestone Wave Pattern",
+    "artisanStory": "Personally designed and wrapped by hand by Shruti with vibrant silk thread and sparkling kundan stones.",
+    "specifications": {
+      "baseMetal": "Comfortable Core Wrapped in Pure Silk Thread",
+      "plating": "Gold-Tone Finish Kundan Settings",
+      "weightGrams": 65,
+      "stoneType": "Kundan Stones & Glass Mirrors",
+      "closureType": "Classic Slip-on Fit",
+      "careInstructions": "Store in an airtight pouch. Keep away from water and sprays.",
+      "packageContents": "Set of Handcrafted Bangles, Protective Velvet Box",
+      "artisanLocation": "Handcrafted by Shruti"
+    },
+    "stockStatus": "in_stock",
+    "isBestSeller": false,
+    "isNewArrival": true,
+    "isFeatured": true,
+    "accentColor": "#831B2C"
+  },
+  {
+    "id": "jb-lotus-101",
+    "code": "JB-LTS-101",
+    "name": "Padmavati Antique Lotus Kundan Bangle Set (Set of 4)",
+    "subtitle": "Handcrafted Antique Matte Gold Bangles with Ruby-Pink Lotus Petals & Emerald Green Accents",
+    "category": "temple-antique",
+    "categoryName": "Antique & Kundan",
+    "originalPrice": 3400,
+    "discountedPrice": 2720,
+    "discountPercent": 20,
+    "rating": 5,
+    "reviewCount": 48,
+    "sizes": [
+      "2.4",
+      "2.6",
+      "2.8"
+    ],
+    "image": "/images/products/images1.jpg",
+    "galleryImages": [
+      "/images/products/images1.jpg",
+      "/images/products/images2.jpg",
+      "/images/products/images3.jpg"
+    ],
+    "description": "A beautiful 4-piece set of handcrafted bangles designed by Shruti. Each bangle is adorned by hand with ruby-pink petal stones shaped into blossoming lotus flowers, emerald green enamel leaf detailing, and a warm antique gold finish.",
+    "artisanStory": "Individually designed and assembled by hand by Shruti. Every stone and petal is positioned with care to ensure comfortable wear and timeless festive beauty.",
+    "specifications": {
+      "baseMetal": "High Quality Bangle Base",
+      "plating": "Antique Matte Gold Tone Finish",
+      "weightGrams": 78,
+      "stoneType": "Faceted Ruby-Pink Stones & Green Enamel Inlay",
+      "closureType": "Comfortable Slip-on (Set of 4)",
+      "careInstructions": "Wipe gently with soft cotton after wear. Keep away from water and perfume sprays.",
+      "packageContents": "Set of 4 Handcrafted Lotus Bangles, Velvet Gift Pouch",
+      "artisanLocation": "Handcrafted by Shruti"
+    },
+    "stockStatus": "in_stock",
+    "isBestSeller": true,
+    "isFeatured": true,
+    "accentColor": "#4A0E17"
+  },
+  {
+    "id": "jb-silk-pink-102",
+    "code": "JB-SLK-102",
+    "name": "Gulabi Blossom Silk Thread & Mirror Bangle Set (Set of 6)",
+    "subtitle": "Vibrant Fuchsia Pink Silk Thread Wrapped Bangles with Gold Floral Kundan & Mirrors",
+    "category": "silk-thread-pearl",
+    "categoryName": "Silk Thread & Mirror Work",
+    "originalPrice": 1800,
+    "discountedPrice": 1350,
+    "discountPercent": 25,
+    "rating": 4.9,
+    "reviewCount": 34,
+    "sizes": [
+      "2.2",
+      "2.4",
+      "2.6",
+      "2.8"
+    ],
+    "image": "/images/products/images2.jpg",
+    "galleryImages": [
+      "/images/products/images2.jpg",
+      "/images/products/images1.jpg",
+      "/images/products/images3.jpg"
+    ],
+    "description": "Brighten your festive looks with this set of 6 silk thread bangles handmade by Shruti. Tightly wrapped in vivid fuchsia pink silk thread and hand-decorated with golden floral kundan stones and shimmering diamond-shaped mirrors.",
+    "artisanStory": "Personally hand-wrapped by Shruti using fine silk thread for a smooth, gentle feel on the wrist, followed by meticulous placement of each mirror and kundan stone.",
+    "specifications": {
+      "baseMetal": "Smooth Lightweight Core Wrapped in Fine Silk Thread",
+      "plating": "Gold-Tone Kundan Casings & Glass Mirrors",
+      "weightGrams": 52,
+      "stoneType": "Kundan Floral Stones & Diamond Mirrors",
+      "closureType": "Slip-on Style (Set of 6)",
+      "careInstructions": "Store in an airtight container. Keep away from water and body mists.",
+      "packageContents": "Set of 6 Hand-Wrapped Silk Thread Bangles, Protective Pouch",
+      "artisanLocation": "Handcrafted by Shruti"
+    },
+    "stockStatus": "in_stock",
+    "isNewArrival": true,
+    "isFeatured": true,
+    "accentColor": "#831B2C"
+  },
+  {
+    "id": "jb-navrang-103",
+    "code": "JB-NVR-103",
+    "name": "Navrang Rainbow Festive Silk Thread Kundan Bangle Stack",
+    "subtitle": "Multi-Colored 12-Piece Silk Bangle Set with Golden Leaf & Floral Kundan Creepers",
+    "category": "bridal-sets",
+    "categoryName": "Festive Silk Stacks",
+    "originalPrice": 2600,
+    "discountedPrice": 2080,
+    "discountPercent": 20,
+    "rating": 4.9,
+    "reviewCount": 41,
+    "sizes": [
+      "2.4",
+      "2.6",
+      "2.8"
+    ],
+    "image": "/images/products/images3.jpg",
+    "galleryImages": [
+      "/images/products/images3.jpg",
+      "/images/products/images1.jpg",
+      "/images/products/images2.jpg"
+    ],
+    "description": "A festive 12-piece stack handcrafted by Shruti in rainbow colors including Haldi Yellow, Royal Purple, Peacock Blue, Pearl White, Parrot Green, and Sindoor Red, intricately finished with golden kundan creepers and flower buds.",
+    "artisanStory": "Handcrafted by Shruti to coordinate with festive sarees, lehengas, and ethnic wear. Each color is wound by hand and embellished with gold kundan creepers.",
+    "specifications": {
+      "baseMetal": "Lightweight Core Wrapped in Pure Silk Thread",
+      "plating": "Gold-Tone Finish Kundan Settings",
+      "weightGrams": 95,
+      "stoneType": "Sparkling Kundan Stones & Leaf Buds",
+      "closureType": "Slip-on Festive Stack (12 Bangles)",
+      "careInstructions": "Store wrapped in cotton or pouch. Keep away from liquids.",
+      "packageContents": "Set of 12 Multi-Color Silk Bangles with Kundan Vines",
+      "artisanLocation": "Handcrafted by Shruti"
+    },
+    "stockStatus": "in_stock",
+    "isBestSeller": true,
+    "isFeatured": true,
+    "accentColor": "#064E3B"
+  }
+]

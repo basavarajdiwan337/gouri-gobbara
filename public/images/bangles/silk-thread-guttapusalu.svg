@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <radialGradient id="silk-maroon" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#C70039"/>
+      <stop offset="50%" stop-color="#831B2C"/>
+      <stop offset="100%" stop-color="#4A0E17"/>
+    </radialGradient>
+    <radialGradient id="pearl-ball" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#FDFBF7"/>
+      <stop offset="85%" stop-color="#E2D9C8"/>
+      <stop offset="100%" stop-color="#B8AB96"/>
+    </radialGradient>
+    <radialGradient id="gold-bright" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF8DC"/>
+      <stop offset="35%" stop-color="#F3CA3E"/>
+      <stop offset="70%" stop-color="#C5931C"/>
+      <stop offset="100%" stop-color="#7B5604"/>
+    </radialGradient>
+    <filter id="silk-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#4A0E17" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="600" fill="#FAF8F5"/>
+  <circle cx="300" cy="300" r="260" fill="#831B2C" fill-opacity="0.04"/>
+
+  <!-- Main Silk Wrapped Bangle -->
+  <g filter="url(#silk-shadow)">
+    <!-- Silk Core Ring -->
+    <circle cx="300" cy="300" r="205" fill="none" stroke="url(#silk-maroon)" stroke-width="42"/>
+    <!-- Gold Zari Wire Wraps around silk (Spiral effect) -->
+    <circle cx="300" cy="300" r="205" fill="none" stroke="url(#gold-bright)" stroke-width="4" stroke-dasharray="8 14"/>
+    <circle cx="300" cy="300" r="184" fill="none" stroke="#D4AF37" stroke-width="2"/>
+    <circle cx="300" cy="300" r="226" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  </g>
+
+  <!-- Guttapusalu Bunches: Clusters of hanging rice pearls around lower arc -->
+  <g transform="translate(300, 300)">
+    <!-- Loop around bottom from angle 30 deg to 150 deg -->
+    <!-- 10 cluster bunches -->
+    <g transform="rotate(40) translate(0, 205)">
+      <circle cx="-6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="18" r="6" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="4" r="3" fill="url(#gold-bright)"/>
+    </g>
+    <g transform="rotate(60) translate(0, 205)">
+      <circle cx="-6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="18" r="6" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="4" r="3" fill="url(#gold-bright)"/>
+    </g>
+    <g transform="rotate(80) translate(0, 205)">
+      <circle cx="-6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="18" r="6" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="4" r="3" fill="url(#gold-bright)"/>
+    </g>
+    <g transform="rotate(100) translate(0, 205)">
+      <circle cx="-6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="18" r="6" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="4" r="3" fill="url(#gold-bright)"/>
+    </g>
+    <g transform="rotate(120) translate(0, 205)">
+      <circle cx="-6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="18" r="6" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="4" r="3" fill="url(#gold-bright)"/>
+    </g>
+    <g transform="rotate(140) translate(0, 205)">
+      <circle cx="-6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="6" cy="10" r="5" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="18" r="6" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="4" r="3" fill="url(#gold-bright)"/>
+    </g>
+
+    <!-- Centerpiece Medallion on top -->
+    <g transform="translate(0, -205)" filter="url(#silk-shadow)">
+      <circle cx="0" cy="0" r="22" fill="url(#gold-bright)"/>
+      <circle cx="0" cy="0" r="16" fill="url(#silk-maroon)"/>
+      <circle cx="0" cy="0" r="8" fill="url(#gold-bright)"/>
+      <circle cx="0" cy="0" r="4" fill="#55EFC4"/>
+      <!-- Surrounding mini pearls -->
+      <circle cx="-24" cy="0" r="4" fill="url(#pearl-ball)"/>
+      <circle cx="24" cy="0" r="4" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="-24" r="4" fill="url(#pearl-ball)"/>
+      <circle cx="0" cy="24" r="4" fill="url(#pearl-ball)"/>
+    </g>
+  </g>
+
+  <!-- Sparkles -->
+  <path d="M 200 150 L 204 142 L 208 150 L 216 154 L 208 158 L 204 166 L 200 158 L 192 154 Z" fill="#FFEAA7"/>
+</svg>
