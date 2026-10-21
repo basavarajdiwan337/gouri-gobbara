@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gouri-gobbara",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2024-09-23",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://your-gouri-gobbara-project.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "your-gouri-gobbara-publishable-key",
+    "NEXT_PUBLIC_WHATSAPP_NUMBER": "919742187421",
+    "NEXT_PUBLIC_CONTACT_PHONE": "+91 97421 87421"
+  }
+}

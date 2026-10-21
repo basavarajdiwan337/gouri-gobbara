@@ -1,31 +1,36 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types';
 import { useOrder } from '@/context/OrderContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { getLocalizedProduct } from '@/data/products';
+import { ProductImage } from '@/components/ProductImage';
 import {
   BagIcon,
   WhatsAppIcon,
   StarIcon,
-  SparklesIcon,
   EyeIcon,
+  CheckIcon,
 } from '@/components/icons';
 
 interface ProductCardProps {
   product: Product;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
-  const { addToOrder, generateSingleProductWhatsAppUrl } = useOrder();
-  const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || '2.4');
+export function ProductCard({ product: rawProduct }: ProductCardProps) {
+  const { addToOrder, generateSingleProductWhatsAppUrl, isWhatsAppConfigured } = useOrder();
+  const { language, t } = useLanguage();
+  const product = getLocalizedProduct(rawProduct, language);
+
+  const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || 'Standard Pack');
   const [isAddedRecently, setIsAddedRecently] = useState(false);
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addToOrder(product, selectedSize, 1);
+    addToOrder(rawProduct, selectedSize, 1);
     setIsAddedRecently(true);
     setTimeout(() => setIsAddedRecently(false), 2000);
   };
@@ -33,157 +38,167 @@ export function ProductCard({ product }: ProductCardProps) {
   const handleDirectWhatsApp = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const url = generateSingleProductWhatsAppUrl(product, selectedSize, 1);
+    if (!isWhatsAppConfigured) {
+      alert(
+        language === 'en'
+          ? 'Gouri Gobbara WhatsApp ordering is being set up. Please call our phone number directly.'
+          : 'ಗೌರಿ ಗೊಬ್ಬರ (Gouri Gobbara) WhatsApp ordering is being set up. Please contact our phone number directly.'
+      );
+      return;
+    }
+    const url = generateSingleProductWhatsAppUrl(rawProduct, selectedSize, 1, language);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <div className="jewelry-card bg-white rounded-2xl border border-gold-200/90 shadow-sm overflow-hidden flex flex-col group relative">
+    <div className="agricultural-card bg-white rounded-2xl border border-soil-200 shadow-xs overflow-hidden flex flex-col justify-between group relative hover:border-forest-600/40">
       {/* Top Media Showcase Container */}
-      <div className="relative aspect-square w-full bg-ivory-100 overflow-hidden border-b border-gold-100">
-        <Link href={`/products/${product.id}`} className="block w-full h-full">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            className="object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          />
-        </Link>
+      <div>
+        <div className="relative aspect-[4/3] w-full bg-soil-100 overflow-hidden border-b border-soil-100 flex items-center justify-center">
+          <Link href={`/products/${product.id}`} className="relative block w-full h-full">
+            <ProductImage
+              src={product.image}
+              alt={product.name}
+              productName={product.name}
+              subtitle={product.subtitle}
+              categoryName={product.categoryName}
+              packSize={selectedSize}
+              code={product.code}
+              fill
+              className="group-hover:scale-105 transition-transform duration-500 ease-out"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            />
+          </Link>
 
-        {/* Badges Overlay */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
-          {product.discountPercent > 0 && (
-            <span className="inline-block px-2.5 py-1 rounded-full bg-maroon-800 text-gold-300 font-bold text-[11px] shadow-sm tracking-wide border border-gold-400/40">
-              {product.discountPercent}% OFF
-            </span>
-          )}
+          {/* Badges Overlay */}
+          <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-20 pointer-events-none">
+            {product.discountPercent > 0 && (
+              <span className="inline-block px-2.5 py-1 rounded-full bg-forest-800 text-white font-bold text-[11px] shadow-xs tracking-wide">
+                {product.discountPercent}% {language === 'en' ? 'OFF' : 'ರಿಯಾಯಿತಿ'}
+              </span>
+            )}
+            {product.isBestSeller && (
+              <span className="inline-block px-2 py-0.5 rounded-full bg-earth-500 text-white font-bold text-[10px] shadow-xs">
+                {language === 'en' ? 'Best Seller' : 'ಹೆಚ್ಚು ಮಾರಾಟವಾದದ್ದು'}
+              </span>
+            )}
+          </div>
 
-          {product.isBestSeller && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-800 text-emerald-100 font-semibold text-[10px] shadow-sm border border-emerald-600/40">
-              <SparklesIcon className="w-3 h-3 text-emerald-300" />
-              Best Seller
-            </span>
-          )}
-
-          {product.isNewArrival && (
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-gold-500 text-maroon-950 font-bold text-[10px] shadow-sm">
-              New Design
-            </span>
-          )}
+          {/* Quick View Link Icon */}
+          <Link
+            href={`/products/${product.id}`}
+            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs text-soil-700 hover:text-forest-800 flex items-center justify-center shadow-xs opacity-0 group-hover:opacity-100 transition-opacity z-20"
+            title={t('product_view_details')}
+          >
+            <EyeIcon className="w-4 h-4" />
+          </Link>
         </div>
 
-        {/* Product Code Badge (Top Right) */}
-        <div className="absolute top-3 right-3 z-10">
-          <span className="font-mono text-[11px] font-bold px-2 py-1 rounded-md bg-white/90 backdrop-blur-sm text-maroon-950 border border-gold-300 shadow-sm">
-            {product.code}
+        {/* Product Content Details */}
+        <div className="p-4 sm:p-5 space-y-3">
+          <div className="space-y-1.5">
+            {/* Category & Code Subtitle */}
+            <div className="flex items-center justify-between text-[11px] font-semibold text-forest-700">
+              <span className="truncate">{product.categoryName}</span>
+              <span className="text-soil-400 font-mono text-[10px]">{product.code}</span>
+            </div>
+
+            {/* Product Title */}
+            <Link href={`/products/${product.id}`} className="block group-hover:text-forest-800 transition-colors">
+              <h3 className="font-bold text-soil-950 text-base leading-snug line-clamp-1">
+                {product.name}
+              </h3>
+            </Link>
+
+            {/* Subtitle / Key Benefit */}
+            <p className="text-xs text-soil-600 line-clamp-2 leading-relaxed">
+              {product.subtitle}
+            </p>
+          </div>
+
+          {/* Packaging Size / Variant Selection */}
+          {product.sizes && product.sizes.length > 0 && (
+            <div className="pt-1">
+              <div className="flex items-center justify-between mb-1.5 text-[11px] text-soil-600 font-medium">
+                <span>{t('product_pack_size')}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {product.sizes.map((sz) => {
+                  const isSelected = selectedSize === sz;
+                  return (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedSize(sz);
+                      }}
+                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-all ${
+                        isSelected
+                          ? 'bg-forest-800 text-white border-forest-800 shadow-xs'
+                          : 'bg-soil-50 text-soil-700 border-soil-200 hover:border-forest-400'
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Pricing and Action Buttons */}
+      <div className="p-4 sm:p-5 pt-0 space-y-3 border-t border-soil-100">
+        <div className="flex items-baseline justify-between pt-3">
+          <div className="flex items-baseline gap-2">
+            <span className="text-lg font-extrabold text-forest-800">
+              ₹{product.discountedPrice.toLocaleString('en-IN')}
+            </span>
+            {product.originalPrice > product.discountedPrice && (
+              <span className="text-xs text-soil-400 line-through">
+                ₹{product.originalPrice.toLocaleString('en-IN')}
+              </span>
+            )}
+          </div>
+          <span className="text-[11px] text-forest-600 font-medium flex items-center gap-1">
+            <StarIcon className="w-3 h-3 text-earth-500 fill-earth-500" />
+            <span>{product.rating}</span>
           </span>
         </div>
 
-        {/* Quick View Hover Link */}
-        <Link
-          href={`/products/${product.id}`}
-          className="absolute inset-x-4 bottom-3 py-2 rounded-xl bg-maroon-950/85 hover:bg-maroon-900 text-gold-300 text-xs font-semibold backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center gap-1.5 shadow-md"
-        >
-          <EyeIcon className="w-4 h-4" />
-          <span>View Bangle Details</span>
-        </Link>
-      </div>
-
-      {/* Product Content Body */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3.5">
-        <div>
-          {/* Category & Rating */}
-          <div className="flex items-center justify-between text-xs text-ivory-800 mb-1">
-            <span className="font-medium text-emerald-800 uppercase tracking-wider text-[11px]">
-              {product.categoryName}
-            </span>
-
-            <div className="flex items-center gap-1 text-gold-600 font-semibold">
-              <StarIcon className="w-3.5 h-3.5 text-gold-500" />
-              <span>{product.rating}</span>
-              <span className="text-ivory-700 text-[10px]">({product.reviewCount})</span>
-            </div>
-          </div>
-
-          {/* Product Title */}
-          <Link
-            href={`/products/${product.id}`}
-            className="font-serif font-bold text-base sm:text-lg text-maroon-950 hover:text-maroon-700 transition-colors line-clamp-2 leading-snug"
-          >
-            {product.name}
-          </Link>
-
-          <p className="text-xs text-ivory-800 line-clamp-1 mt-1">
-            {product.subtitle}
-          </p>
-        </div>
-
-        {/* Pricing Section */}
-        <div className="pt-2 border-t border-ivory-100">
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-xl sm:text-2xl font-extrabold text-maroon-900">
-              ₹{product.discountedPrice.toLocaleString('en-IN')}
-            </span>
-            <span className="text-xs sm:text-sm text-ivory-700 line-through">
-              ₹{product.originalPrice.toLocaleString('en-IN')}
-            </span>
-            <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
-              Save ₹{(product.originalPrice - product.discountedPrice).toLocaleString('en-IN')}
-            </span>
-          </div>
-        </div>
-
-        {/* Size Selection Pill Buttons */}
-        <div>
-          <div className="flex items-center justify-between text-[11px] font-medium text-ivory-800 mb-1.5">
-            <span>Select Wrist Size:</span>
-            <span className="font-semibold text-maroon-900">{selectedSize}</span>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            {product.sizes.map((size) => (
-              <button
-                key={size}
-                type="button"
-                onClick={() => setSelectedSize(size)}
-                className={`px-2.5 py-1 rounded-md text-xs font-semibold font-mono transition-all ${
-                  selectedSize === size
-                    ? 'bg-maroon-900 text-gold-300 border border-gold-400 shadow-sm scale-105'
-                    : 'bg-ivory-100 text-ivory-900 border border-ivory-200 hover:border-gold-300 hover:bg-gold-50/50'
-                }`}
-              >
-                {size}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="grid grid-cols-2 gap-2 pt-1">
-          {/* Add to Order Button */}
+        {/* Action Button Row */}
+        <div className="grid grid-cols-2 gap-2">
           <button
-            type="button"
             onClick={handleAdd}
-            className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm ${
+            className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold text-xs shadow-xs transition-all ${
               isAddedRecently
-                ? 'bg-emerald-700 text-white'
-                : 'bg-gold-400 hover:bg-gold-300 active:bg-gold-500 text-maroon-950'
+                ? 'bg-forest-600 text-white'
+                : 'bg-forest-700 hover:bg-forest-800 text-white'
             }`}
           >
-            <BagIcon className="w-3.5 h-3.5" />
-            <span>{isAddedRecently ? 'Added! ✓' : 'Add to Order'}</span>
+            {isAddedRecently ? (
+              <>
+                <CheckIcon className="w-3.5 h-3.5" />
+                <span>{t('product_added')}</span>
+              </>
+            ) : (
+              <>
+                <BagIcon className="w-3.5 h-3.5" />
+                <span>{t('product_add_to_order')}</span>
+              </>
+            )}
           </button>
 
-          {/* Quick WhatsApp Button */}
           <button
-            type="button"
             onClick={handleDirectWhatsApp}
-            title="Inquire directly on WhatsApp"
-            className="w-full py-2.5 px-3 rounded-xl bg-emerald-800/90 hover:bg-emerald-800 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm border border-emerald-600/40"
+            className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-forest-50 hover:bg-forest-100 border border-forest-300 text-forest-900 font-bold text-xs transition-all"
+            title={t('product_enquire_whatsapp')}
           >
-            <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-300" />
-            <span>WhatsApp</span>
+            <WhatsAppIcon className="w-3.5 h-3.5 text-forest-700" />
+            <span>{language === 'en' ? 'Enquire' : 'ವಿಚಾರಿಸಿ'}</span>
           </button>
         </div>
       </div>

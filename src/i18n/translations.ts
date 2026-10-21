@@ -1,0 +1,661 @@
+import { Language } from '@/types';
+
+export const translations: Record<Language, Record<string, string>> = {
+  kn: {
+    // Nav
+    nav_home: 'ಮುಖಪುಟ',
+    nav_about: 'ಸಂಸ್ಥಾಪಕರು',
+    nav_products: 'ಉತ್ಪನ್ನಗಳು',
+    nav_categories: 'ವಿಭಾಗಗಳು',
+    nav_soil_science: 'ಮಣ್ಣಿನ ವಿಜ್ಞಾನ',
+    nav_dosage_guide: 'ಬಳಕೆ ಪ್ರಮಾಣ',
+    nav_contact: 'ಸಂಪರ್ಕ',
+    nav_benefits: 'ಲಾಭಗಳು',
+    nav_admin: 'ಅಡ್ಮಿನ್',
+    nav_quick_order: 'ಆರ್ಡರ್',
+    nav_quick_order_full: 'ಆರ್ಡರ್ ಪಟ್ಟಿ',
+    nav_direct_enquiry: 'ವಾಟ್ಸಾಪ್',
+    nav_direct_enquiry_full: 'ವಾಟ್ಸಾಪ್ ವಿಚಾರಣೆ',
+    nav_language: 'ಭಾಷೆ',
+
+    // Hero
+    hero_badge: 'ಧಾರವಾಡ ಕೃಷಿ ಸಂಶೋಧನೆ • 100% ನೈಸರ್ಗಿಕ',
+    hero_title_prefix: 'ಕಡಿಮೆ ನೀರು,',
+    hero_title_highlight: 'ಅಧಿಕ ಇಳುವರಿ',
+    hero_title_suffix: 'ನೈಸರ್ಗಿಕ ಸಾವಯವ ಗೊಬ್ಬರ',
+    hero_desc:
+      'ಕೃಷಿ ಸಂಶೋಧಕ ಗೌರಿಶಂಕರ ಕರೋಶಿ (ಧಾರವಾಡ) ಅವರ ಆವಿಷ್ಕಾರ. ಮಣ್ಣಿನ ಜೈವಿಕ ಫಲವತ್ತತೆ ಹೆಚ್ಚಿಸಿ, ತೇವಾಂಶ ಸಂರಕ್ಷಿಸಿ, ರೋಗಮುಕ್ತ ಸಮೃದ್ಧ ಬೆಳೆ ಪಡೆಯಿರಿ.',
+    hero_btn_explore: 'ಉತ್ಪನ್ನಗಳನ್ನು ವೀಕ್ಷಿಸಿ',
+    hero_btn_guide: 'ಬೆಳೆ ಡೋಸೇಜ್ ಗೈಡ್',
+    hero_badge_water: '+35% ತೇವಾಂಶ ಧಾರಣೆ',
+    hero_badge_water_sub: 'ಬರಗಾಲದಲ್ಲೂ ಹಸಿರು',
+    hero_badge_microbe: '10⁸ CFU/g ಸೂಕ್ಷ್ಮಾಣು',
+    hero_badge_microbe_sub: 'ಸಕ್ರಿಯ ಫಲವತ್ತತೆ',
+    hero_badge_weed: '100% ಕಳೆ ಬೀಜ ರಹಿತ',
+    hero_badge_weed_sub: 'ಉಷ್ಣತಾ ಸಂಸ್ಕರಣೆ',
+    hero_badge_dharwad: 'ರೈತನಿಂದ ರೈತನಿಗೆ',
+    hero_badge_dharwad_sub: 'ಧಾರವಾಡ ಉತ್ಪಾದನೆ',
+    hero_showcase_badge: 'ಪ್ರಮುಖ ಉತ್ಪನ್ನ (Flagship)',
+    hero_sample_pack: '40 kg ಹೆವಿ-ಡ್ಯೂಟಿ ಚೀಲ',
+    hero_btn_add: 'ಆರ್ಡರ್‌ಗೆ ಸೇರಿಸಿ',
+
+    // Categories
+    cat_section_title: 'ಪ್ರಮುಖ ಕೃಷಿ ವಿಭಾಗಗಳು',
+    cat_section_subtitle: 'ನಿಮ್ಮ ಹೊಲ, ತೋಟ ಹಾಗೂ ಮನೆ ಗಾರ್ಡನ್‌ಗೆ ಸೂಕ್ತವಾದ ನೈಸರ್ಗಿಕ ಪೋಷಕಾಂಶಗಳ ಆಯ್ಕೆ',
+    cat_view_category: 'ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ →',
+
+    // Catalog
+    catalog_title_prefix: 'ಗೌರಿ ಗೊಬ್ಬರ',
+    catalog_title_highlight: 'ಸಾವಯವ ಉತ್ಪನ್ನಗಳು',
+    catalog_subtitle: 'ಪ್ರತಿಯೊಂದು ಚೀಲವೂ ಪ್ರಯೋಗಾಲಯ ಪರೀಕ್ಷಿತ, ಕಳೆ ಬೀಜ ರಹಿತ ಹಾಗೂ ಸತ್ವಭರಿತ.',
+    catalog_search_placeholder: 'ಉತ್ಪನ್ನ ಹೆಸರು, ಬೆಳೆ ಅಥವಾ ಕೋಡ್ ಹುಡುಕಿ (ಉದಾ: 40 kg, ಕಬ್ಬು)...',
+    catalog_all: 'ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳು',
+    catalog_sort_featured: 'ಜನಪ್ರಿಯತೆ (Featured)',
+    catalog_sort_price_low: 'ಬೆಲೆ: ಕಡಿಮೆಯಿಂದ ಹೆಚ್ಚಿಗೆ',
+    catalog_sort_price_high: 'ಬೆಲೆ: ಹೆಚ್ಚಿನಿಂದ ಕಡಿಮೆಗೆ',
+    catalog_sort_discount: 'ಹೆಚ್ಚಿನ ರಿಯಾಯಿತಿ',
+    catalog_empty_title: 'ಯಾವುದೇ ಉತ್ಪನ್ನಗಳು ಕಂಡುಬಂದಿಲ್ಲ',
+    catalog_empty_desc: 'ದಯವಿಟ್ಟು ಬೇರೆ ಹುಡುಕಾಟ ಪದ ಅಥವಾ ವರ್ಗವನ್ನು ಪ್ರಯತ್ನಿಸಿ.',
+    catalog_reset: 'ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ',
+    catalog_showing: 'ತೋರಿಸಲಾಗುತ್ತಿದೆ:',
+    catalog_products_count: 'ಉತ್ಪನ್ನಗಳು',
+
+    // Product Card & Details
+    product_pack_size: 'ಪ್ಯಾಕ್ ಗಾತ್ರ:',
+    product_in_stock: 'ಸ್ಟಾಕ್ ಲಭ್ಯವಿದೆ',
+    product_made_to_order: 'ಆರ್ಡರ್ ಮೇಲೆ ತಯಾರಿಕೆ',
+    product_out_of_stock: 'ಸ್ಟಾಕ್ ಮುಗಿದಿದೆ',
+    product_add_to_order: 'ಆರ್ಡರ್‌ಗೆ ಸೇರಿಸಿ',
+    product_added: 'ಸೇರಿಸಲಾಗಿದೆ ✓',
+    product_enquire_whatsapp: 'ವಾಟ್ಸಾಪ್ ವಿಚಾರಣೆ',
+    product_view_details: 'ವಿವರ ನೋಡಿ',
+    product_crops: 'ಸೂಕ್ತ ಬೆಳೆಗಳು:',
+    product_dosage: 'ಬಳಕೆ ಪ್ರಮಾಣ:',
+    product_shelf_life: 'ಬಾಳಿಕೆ ಅವಧಿ:',
+    product_origin: 'ಉತ್ಪಾದನಾ ಸ್ಥಳ:',
+    product_composition: 'ಸಂಯೋಜನೆ:',
+    product_packaging: 'ಪ್ಯಾಕಿಂಗ್:',
+    product_form: 'ಸ್ವರೂಪ:',
+    product_tab_details: 'ವಿವರಣೆ (Overview)',
+    product_tab_specs: 'ತಾಂತ್ರಿಕ ವಿವರಣೆ (Specifications)',
+    product_tab_dosage: 'ಬಳಕೆ ವಿಧಾನ (Application Guide)',
+    product_tab_research: 'ಸಂಶೋಧನಾ ಹಿನ್ನೆಲೆ (Research)',
+    product_quantity: 'ಪ್ರಮಾಣ (Quantity)',
+    product_estimated_price: 'ಅಂದಾಜು ದರ',
+    product_back: '← ಉತ್ಪನ್ನಗಳ ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗಿ',
+    product_reviews: 'ವಿಮರ್ಶೆಗಳು',
+
+    // Dosage Guide Modal
+    guide_modal_title: 'ಬೆಳೆವಾರು ಡೋಸೇಜ್ ಹಾಗೂ ಬಳಕೆ ಮಾರ್ಗದರ್ಶಿ',
+    guide_modal_subtitle: 'ಕಡಿಮೆ ನೀರಿನ ಬಳಕೆ • ಅಧಿಕ ಇಳುವರಿ • ನೈಸರ್ಗಿಕ ರೋಗನಿರೋಧಕ ಶಕ್ತಿ',
+    guide_col_crop: 'ಬೆಳೆ / ಗಿಡದ ವಿಧ',
+    guide_col_dosage: 'ಶಿಫಾರಸು ಮಾಡಲಾದ ಡೋಸೇಜ್',
+    guide_col_method: 'ಬಳಕೆಯ ವಿಧಾನ',
+    guide_col_timing: 'ಸಮಯ (Timing)',
+    guide_col_benefit: 'ಮುಖ್ಯ ಪ್ರಯೋಜನ',
+    guide_pot_formula_title: 'ಕುಂಡದ ಮಣ್ಣು ತಯಾರಿಕೆ ಸೂತ್ರ (Terrace / Potting Ratio)',
+    guide_pot_formula_desc:
+      '30% ಗೌರಿ ಗಾರ್ಡನ್ ಗೊಬ್ಬರ + 50% ಕೆಂಪು ಮಣ್ಣು + 20% ತೆಂಗಿನ ನಾರು (ಕೊಕೊಪೀಟ್). ಹೊಸ ಕುಂಡ ನೆಡುವಾಗ ಅಥವಾ ತಿಂಗಳಿಗೊಮ್ಮೆ 2 ಚಮಚ ಮೇಲ್ಮಣ್ಣಿನಲ್ಲಿ ಬೆರೆಸಿ.',
+    guide_benefits_title: 'ಗೌರಿ ಗೊಬ್ಬರದ 6 ನೈಸರ್ಗಿಕ ಶಕ್ತಿಗಳು',
+    guide_close: 'ಮುಚ್ಚಿ (Close)',
+    guide_whatsapp_consult: 'ಕೃಷಿ ತಜ್ಞರೊಂದಿಗೆ ವಾಟ್ಸಾಪ್ ಸಮಾಲೋಚನೆ',
+
+    // Synergy & Process Section
+    synergy_badge: 'ವೈಜ್ಞಾನಿಕ ಕಾಂಪೋಸ್ಟಿಂಗ್ ಪ್ರಕ್ರಿಯೆ',
+    synergy_title_prefix: 'ಮಣ್ಣಿನ ಜೀವಂತಿಕೆ & ',
+    synergy_title_highlight: 'ಜೈವಿಕ ಸಿನರ್ಜಿ',
+    synergy_subtitle:
+      'ಕೃಷಿ ಸಂಶೋಧಕ ಗೌರಿಶಂಕರ ಕರೋಶಿ ಅವರ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಸಿದ್ಧಪಡಿಸಲಾದ 4 ಹಂತಗಳ ವಿಜ್ಞಾನ-ಆಧಾರಿತ ಕಾಂಪೋಸ್ಟ್ ತಂತ್ರಜ್ಞಾನ',
+    synergy_stage1_title: '೧. ದೇಶಿ ಹಸುವಿನ ಸಗಣಿ ಆಯ್ಕೆ',
+    synergy_stage1_desc:
+      'ಸ್ಥಳೀಯ ಗಿಡ್ಡ ಮತ್ತು ನಾಟಿ ಹಸುಗಳ ಶುದ್ಧ ಸಗಣಿ ಸಂಗ್ರಹ. ಇದರಲ್ಲಿ ನೈಸರ್ಗಿಕ ಜೈವಿಕ ಇಂಗಾಲ ಮತ್ತು ಸಸ್ಯಸ್ನೇಹಿ ಸೂಕ್ಷ್ಮಜೀವಿಗಳ ಸಾಂದ್ರತೆ ಹೆಚ್ಚಿರುತ್ತದೆ.',
+    synergy_stage2_title: '೨. ಏರೋಬಿಕ್ ಉಷ್ಣತಾ ಸಂಸ್ಕರಣೆ',
+    synergy_stage2_desc:
+      '55°C ನಿಂದ 65°C ಉಷ್ಣತೆಯಲ್ಲಿ 90 ದಿನಗಳ ಕಾಲ ಸಂಸ್ಕರಣೆ. ಹಾನಿಕಾರಕ ರೋಗಾಣುಗಳು ಹಾಗೂ ಕಳೆ ಬೀಜಗಳು ನೂರಕ್ಕೆ ನೂರು ನಾಶವಾಗುತ್ತವೆ.',
+    synergy_stage3_title: '೩. ಸೂಕ್ಷ್ಮಾಣು ಸಂವರ್ಧನೆ',
+    synergy_stage3_desc:
+      'ಟ್ರೈಕೋಡರ್ಮಾ, ಸಾರಜನಕ ಸ್ಥಿರೀಕರಿಸುವ ಅಜೋಟೋಬ್ಯಾಕ್ಟರ್ ಹಾಗೂ ರಂಜಕ ಕರಗಿಸುವ ಜೈವಿಕ ಬ್ಯಾಕ್ಟೀರಿಯಾಗಳ ಸಮೃದ್ಧ ಮಿಶ್ರಣ.',
+    synergy_stage4_title: '೪. ಗ್ರ್ಯಾನ್ಯುಲೇಷನ್ & ಪ್ಯಾಕಿಂಗ್',
+    synergy_stage4_desc:
+      'ಏಕರೂಪದ ಕಣಗಳಾಗಿ ಪರಿವರ್ತಿಸಿ, ತೇವಾಂಶ ಸಂರಕ್ಷಕ ಚೀಲಗಳಲ್ಲಿ ಪ್ಯಾಕ್ ಮಾಡಲಾಗುತ್ತದೆ. ಹೊಲದಲ್ಲಿ ನೇರವಾಗಿ ಹರಡಲು ಅತ್ಯಂತ ಸುಲಭ.',
+    synergy_footer_title: 'ಪ್ರಯೋಗಾಲಯ ಪರೀಕ್ಷಿತ ನೈಸರ್ಗಿಕ ಗೊಬ್ಬರ',
+    synergy_footer_desc:
+      'ರಾಸಾಯನಿಕ ಮುಕ್ತ, ಕಳೆ ಬೀಜ ರಹಿತ ಮತ್ತು ಸಮತೋಲಿತ N-P-K ಸಾವಯವ ಅಂಶಗಳು ನಿಮ್ಮ ಮಣ್ಣನ್ನು ಜೀವಂತವಾಗಿರಿಸುತ್ತವೆ.',
+
+    // WhatsApp Banner
+    banner_badge: 'ನೇರ ವಾಟ್ಸಾಪ್ ಆರ್ಡರ್',
+    banner_title: 'ಕೇವಲ 3 ಹಂತಗಳಲ್ಲಿ ಸುಲಭವಾಗಿ ಆರ್ಡರ್ ಮಾಡಿ',
+    banner_subtitle:
+      'ಯಾವುದೇ ಆನ್‌ಲೈನ್ ಪಾವತಿ ಅಗತ್ಯವಿಲ್ಲ. ನೇರವಾಗಿ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ ಮಾತನಾಡಿ ಡ್ರೈವರ್ ಡೆಲಿವರಿ ಅಥವಾ ಲಾರಿ ಲೋಡ್ ಬುಕ್ ಮಾಡಿ.',
+    banner_step1_title: '೧. ಉತ್ಪನ್ನ ಆಯ್ಕೆ ಮಾಡಿ',
+    banner_step1_desc: 'ಬೇಕಾದ ಚೀಲಗಳು ಅಥವಾ ಗಾರ್ಡನ್ ಪ್ಯಾಕ್ ಆಯ್ಕೆ ಮಾಡಿ ಆರ್ಡರ್ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ.',
+    banner_step2_title: '೨. ಊರು & ವಿವರ ನಮೂದಿಸಿ',
+    banner_step2_desc: 'ನಿಮ್ಮ ಊರು, ತಾಲ್ಲೂಕು ಮತ್ತು ಅಗತ್ಯವಿರುವ ಚೀಲಗಳ ಸಂಖ್ಯೆಯನ್ನು ತಿಳಿಸಿ.',
+    banner_step3_title: '೩. ವಾಟ್ಸಾಪ್ ಸಂದೇಶ ಕಳುಹಿಸಿ',
+    banner_step3_desc: 'ಸಿದ್ಧಪಡಿಸಿದ ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಿ ನೇರವಾಗಿ ದರ ಹಾಗೂ ಸರಬರಾಜು ಚರ್ಚಿಸಿ.',
+    banner_btn_open_drawer: 'ಈಗಲೇ ಆರ್ಡರ್ ಪಟ್ಟಿ ತೆರೆಯಿರಿ',
+    banner_btn_direct_chat: 'ನೇರ ವಾಟ್ಸಾಪ್ ಸಂಪರ್ಕ',
+    banner_guarantee: 'ರೈತನಿಂದ ನೇರ ಪೂರೈಕೆ • ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲ • 100% ಶುದ್ಧ ಸಾವಯವ ಗೊಬ್ಬರ',
+
+    // Testimonials
+    testi_badge: 'ರೈತರ ಹಾಗೂ ಗ್ರಾಹಕರ ಅನುಭವ',
+    testi_title_prefix: 'ರೈತರಿಂದ ರೈತರಿಗಾಗಿ',
+    testi_title_highlight: 'ನಿಜವಾದ ಫಲಿತಾಂಶಗಳು',
+    testi_subtitle:
+      'ಕರ್ನಾಟಕದ ವಿವಿಧ ಜಿಲ್ಲೆಗಳ ಕಬ್ಬು, ಅಡಿಕೆ, ತರಕಾರಿ ಬೆಳೆಗಾರರು ಹಾಗೂ ನಗರ ಗಾರ್ಡನರ್‌ಗಳ ನೈಜ ಅಭಿಪ್ರಾಯಗಳು.',
+
+    // Order Drawer
+    drawer_title: 'ಆರ್ಡರ್ ಪಟ್ಟಿ (Order List)',
+    drawer_empty_title: 'ನಿಮ್ಮ ಆರ್ಡರ್ ಪಟ್ಟಿ ಖಾಲಿಯಾಗಿದೆ',
+    drawer_empty_desc: 'ನೈಸರ್ಗಿಕ ಸಾವಯವ ಗೊಬ್ಬರ ಮತ್ತು ಗಾರ್ಡನ್ ಪ್ಯಾಕ್‌ಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ ಆರ್ಡರ್ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ.',
+    drawer_btn_browse: 'ಉತ್ಪನ್ನಗಳನ್ನು ವೀಕ್ಷಿಸಿ',
+    drawer_pack: 'ಪ್ಯಾಕ್:',
+    drawer_clear_all: 'ಪಟ್ಟಿಯನ್ನು ತೆರವುಗೊಳಿಸಿ',
+    drawer_customer_info_title: 'ಗ್ರಾಹಕರ ವಿವರ (ಐಚ್ಛಿಕ / Optional)',
+    drawer_customer_name: 'ನಿಮ್ಮ ಹೆಸರು (Name)',
+    drawer_customer_name_placeholder: 'ಉದಾ: ಬಸವರಾಜ ಪಾಟೀಲ',
+    drawer_customer_city: 'ಊರು / ತಾಲ್ಲೂಕು / ಜಿಲ್ಲೆ (Village / City)',
+    drawer_customer_city_placeholder: 'ಉದಾ: ಧಾರವಾಡ, ಹುಬ್ಬಳ್ಳಿ, ಬೆಳಗಾವಿ...',
+    drawer_customer_phone: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (Phone - Optional)',
+    drawer_customer_phone_placeholder: 'ಉದಾ: 9876543210',
+    drawer_customer_address: 'ಡೆಲಿವರಿ ವಿಳಾಸ (Delivery Address - Optional)',
+    drawer_customer_address_placeholder: 'ಹೊಲದ ಗುರುತು, ಹಳ್ಳಿ ಅಥವಾ ಮನೆ ವಿಳಾಸ...',
+    drawer_customer_notes: 'ಹೆಚ್ಚುವರಿ ವಿವರ / ಬೆಳೆ ಮಾಹಿತಿ (Farming Notes)',
+    drawer_customer_notes_placeholder: 'ಉದಾ: 5 ಎಕರೆ ಕಬ್ಬಿಗೆ 60 ಚೀಲ ಬೇಕು...',
+    drawer_subtotal_estimate: 'ಅಂದಾಜು ಮೊತ್ತ (Estimated Subtotal)',
+    drawer_savings: 'ಉಳಿತಾಯ',
+    drawer_btn_send_whatsapp: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಕಳುಹಿಸಿ',
+    drawer_disclaimer:
+      '* ಸೂಚನೆ: ಸಾಗಾಣಿಕೆ ವೆಚ್ಚ ಮತ್ತು ಅಂತಿಮ ದರವನ್ನು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ನೇರವಾಗಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲಾಗುತ್ತದೆ. ಯಾವುದೇ ಆನ್‌ಲೈನ್ ಪಾವತಿ ಇಲ್ಲ.',
+
+    // Footer
+    footer_brand_tagline: 'ಕಡಿಮೆ ನೀರು, ಅಧಿಕ ಇಳುವರಿ • 100% ನೈಸರ್ಗಿಕ ಸಾವಯವ ಗೊಬ್ಬರ',
+    footer_brand_desc:
+      'ಕೃಷಿ ಸಂಶೋಧಕ ಗೌರಿಶಂಕರ ಕರೋಶಿ ಅವರ ಸಂಶೋಧನೆಯಿಂದ ರೂಪಿಸಲ್ಪಟ್ಟ ನೈಸರ್ಗಿಕ ಗೊಬ್ಬರ. ಮಣ್ಣಿನ ಜೈವಿಕ ಫಲವತ್ತತೆ ಹೆಚ್ಚಿಸಲು ರೈತರ ವಿಶ್ವಾಸಾರ್ಹ ಪರಿಹಾರ.',
+    footer_categories: 'ವಿಭಾಗಗಳು',
+    footer_quick_links: 'ಉಪಯುಕ್ತ ಕೊಂಡಿಗಳು',
+    footer_contact_hub: 'ಕೇಂದ್ರ ಕಚೇರಿ & ಸಂಪರ್ಕ',
+    footer_hub_address: 'ಧಾರವಾಡ, ಕರ್ನಾಟಕ (Dharwad, Karnataka)',
+    footer_timing: 'ಸೋಮ - ಶನಿ: 8:00 AM - 7:00 PM',
+    footer_whatsapp_order: 'ವಾಟ್ಸಾಪ್ ಆರ್ಡರ್:',
+    footer_phone_order: 'ಫೋನ್ ಸಂಪರ್ಕ:',
+    footer_copyright: 'ಗೌರಿ ಗೊಬ್ಬರ (Gouri Gobbara). ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.',
+    footer_disclaimer:
+      'ನೇರ ವಾಟ್ಸಾಪ್ ಸಂವಹನ ಮೂಲಕ ಮಾತ್ರ ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ. ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಆನ್‌ಲೈನ್ ಪಾವತಿ ಇರುವುದಿಲ್ಲ.',
+    footer_select_language: 'ಭಾಷೆ / Language',
+
+    // About Gourishankar Karoshi Page
+    about_page_title: 'ಗೌರಿಶಂಕರ್ ಕರೋಶಿ ಅವರ ಬಗ್ಗೆ | ವಿಷಮುಕ್ತ ಕೃಷಿ ಸಂಶೋಧಕ',
+    about_page_meta_desc:
+      'ಜೈವಿಕ & ಕೃಷಿ ಎಂಜಿನಿಯರ್ ಗೌರಿಶಂಕರ್ ಕರೋಶಿ ಅವರ ಧಾರವಾಡದ 100% ರಾಸಾಯನಿಕ ಮುಕ್ತ ಸಂಯೋಜಿತ ಕೃಷಿ ಮಾದರಿ ಮತ್ತು ನೈಸರ್ಗಿಕ ಕೃಷಿ ಕ್ರಾಂತಿ.',
+    about_hero_badge: 'ನಮ್ಮ ಸಂಸ್ಥಾಪಕರ ಕಥೆ',
+    about_hero_headline: 'ಪ್ರಕೃತಿಗೆ ಹತ್ತಿರವಾದ ಜೀವನವನ್ನು ರೂಪಿಸುತ್ತಾ.',
+    about_hero_tagline: 'ವಿಜ್ಞಾನ ಮತ್ತು ಸಮರ್ಪಣೆಯೊಂದಿಗೆ ನೈಸರ್ಗಿಕ ಕೃಷಿ ಪರಿಸರ ವ್ಯವಸ್ಥೆ ನಿರ್ಮಾಣ',
+    about_bio_p1:
+      'ಯಾವುದೇ ಕೃಷಿ ಹಿನ್ನೆಲೆ ಇಲ್ಲದ ನಗರದ ಯುವಕನೊಬ್ಬ ಹೊಲಕ್ಕಿಳಿದು ಸಮೃದ್ಧ ಕೃಷಿ ಪರಿಸರ ವ್ಯವಸ್ಥೆಯನ್ನು ನಿರ್ಮಿಸಲು ಸಾಧ್ಯವೇ? ಗೌರಿಶಂಕರ್ ಬಸವರಾಜ ಕರೋಶಿ ಅವರು ವೈಜ್ಞಾನಿಕ ನಿಖರತೆ ಮತ್ತು ಆಳವಾದ ಸಮರ್ಪಣೆಯೊಂದಿಗೆ ಇದು ಸಾಧ್ಯವೆಂದು ಸಾಬೀತುಪಡಿಸಿದ್ದಾರೆ.',
+    about_bio_p2:
+      'ಭಾರತದಲ್ಲಿ ಬಯೋಟೆಕ್ನಾಲಜಿಯಲ್ಲಿ ಬಿ.ಇ. (B.E. in Biotechnology) ಪೂರ್ಣಗೊಳಿಸಿ, ನಂತರ ಅಮೇರಿಕಾದ ಪ್ರತಿಷ್ಠಿತ ನಾರ್ತ್ ಕ್ಯಾರೋಲಿನಾ ಸ್ಟೇಟ್ ಯೂನಿವರ್ಸಿಟಿಯಿಂದ (NCSU) ಬಯಾಲಾಜಿಕಲ್ & ಅಗ್ರಿಕಲ್ಚರಲ್ ಎಂಜಿನಿಯರಿಂಗ್‌ನಲ್ಲಿ ಎಂ.ಎಸ್. (M.S.) ಪದವಿ ಪಡೆದ ಗೌರಿಶಂಕರ್, ತಮ್ಮ ತವರು ನೆಲವಾದ ಕರ್ನಾಟಕದ ಧಾರವಾಡಕ್ಕೆ ಮರಳಿದರು. ಸಾಂಪ್ರದಾಯಿಕ ಕಾರ್ಪೊರೇಟ್ ಐಟಿ ಹಾದಿಯನ್ನು ಬದಿಗೊತ್ತಿ, ಭೂಮಿ ಮತ್ತು ಸಮಾಜ ಎರಡಕ್ಕೂ ಜೀವ ತುಂಬುವ 100% ರಾಸಾಯನಿಕ ಮುಕ್ತ, ಸ್ವಾವಲಂಬಿ ಸಂಯೋಜಿತ ಕೃಷಿ ಮಾದರಿಯನ್ನು ನಿರ್ಮಿಸಿದ್ದಾರೆ.',
+    about_credentials_title: 'ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಕೃಷಿ ಅರ್ಹತೆಗಳು',
+    about_cred_ms: 'M.S. in Biological & Agricultural Engineering',
+    about_cred_ms_sub: 'North Carolina State University (NCSU), USA',
+    about_cred_be: 'B.E. in Biotechnology',
+    about_cred_be_sub: 'Visvesvaraya Technological University, India',
+    about_cred_farm: '3.5 ಎಕರೆ ಶೂನ್ಯ-ರಾಸಾಯನಿಕ ಸಂಯೋಜಿತ ಕೃಷಿಕ್ಷೇತ್ರ',
+    about_cred_farm_sub: 'ಮನಗುಂಡಿ ಗ್ರಾಮ, ಧಾರವಾಡ, ಕರ್ನಾಟಕ',
+
+    // About Section 2: Farm Ecosystem
+    about_eco_badge: 'ಕೃಷಿ ಪರಿಸರ ವ್ಯವಸ್ಥೆ (Farm Ecosystem)',
+    about_eco_headline: 'ಪ್ರಕೃತಿ ಮತ್ತು ವಿಜ್ಞಾನದ ಸುಮಧುರ ಸಮ್ಮಿಲನ',
+    about_eco_subtitle:
+      'ಧಾರವಾಡದ ಮನಗುಂಡಿ ಗ್ರಾಮದ ಬಳಿ ಇರುವ ನಮ್ಮ ಸಂಯೋಜಿತ ಕೃಷಿಕ್ಷೇತ್ರವು 3.5 ಎಕರೆ ಭೂಮಿಯಲ್ಲಿ ಶೂನ್ಯ ರಾಸಾಯನಿಕ, ಗರಿಷ್ಠ ಇಳುವರಿಯ ಬಹುಬೆಳೆ ಪದ್ಧತಿಯಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಜೀವವೈವಿಧ್ಯವೇ ಬೆಳೆ ನಷ್ಟ ಮತ್ತು ಮಣ್ಣಿನ ಸವೆತದ ವಿರುದ್ಧ ಅತ್ಯುತ್ತಮ ರಕ್ಷಾಕವಚ ಎಂದು ನಾವು ದೃಢವಾಗಿ ನಂಬುತ್ತೇವೆ.',
+    about_eco_hort_title: 'ಉತ್ತಮ ಗುಣಮಟ್ಟದ ತೋಟಗಾರಿಕೆ',
+    about_eco_hort_badge: 'ರಾಸಾಯನಿಕ ಮುಕ್ತ ಹಣ್ಣುಗಳು & ತರಕಾರಿಗಳು',
+    about_eco_hort_desc:
+      'ದಾಳಿಂಬೆ, ತೆಂಗು, ಬಾಳೆ, ಹಲಸು, ನಿಂಬೆ, ಚಿಕ್ಕು, ಸೀಬೆ ಮತ್ತು ಮಾವಿನಂತಹ ವೈವಿಧ್ಯಮಯ ಹಣ್ಣುಗಳನ್ನು ಬೆಳೆಯುವುದರ ಜೊತೆಗೆ, ಸ್ಥಳೀಯ ಬಳಕೆಗೆ ತಾಜಾ ಕಾಲೋಚಿತ ತರಕಾರಿಗಳನ್ನು ಸಂಪೂರ್ಣ ವಿಷಮುಕ್ತವಾಗಿ ಬೆಳೆಯುತ್ತೇವೆ.',
+    about_eco_forest_title: 'ವಾಣಿಜ್ಯ ಅರಣ್ಯ ಕೃಷಿ (Commercial Forestry)',
+    about_eco_forest_badge: 'ಪರಿಸರ ಸಮತೋಲನ & ಗಾಳಿ ತಡೆಗೋಡೆ',
+    about_eco_forest_desc:
+      'ಹೊಲಗಳ ಸುತ್ತಲೂ ತೇಗ (Teak), ಸಿಲ್ವರ್ ಓಕ್, ಬೇವು ಮತ್ತು ಮಹಾಗನಿಯಂತಹ ಮೌಲ್ಯಯುತ ಮರಗಳನ್ನು ಬೆಳೆಸಿ ನೈಸರ್ಗಿಕ ಹಸಿರು ಮೇಲ್ಛಾವಣಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. ಇದು ಗಾಳಿ ತಡೆಗೋಡೆಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸಿ ಮಣ್ಣು ಮತ್ತು ಪರಿಸರವನ್ನು ರಕ್ಷಿಸುತ್ತದೆ.',
+    about_eco_dairy_title: 'ಸಂಯೋಜಿತ ಹೈನುಗಾರಿಕೆ (Integrated Dairy)',
+    about_eco_dairy_badge: 'ಮುರ್ರಾ & ಜಾಫರಾಬಾದಿ ತಳಿಗಳು',
+    about_eco_dairy_desc:
+      'ಅಧಿಕ ಹಾಲು ನೀಡುವ ಮುರ್ರಾ ಮತ್ತು ಜಾಫರಾಬಾದಿ ತಳಿಗಳ ಜಾನುವಾರುಗಳಿಗೆ ನೈಸರ್ಗಿಕ ಹಸಿರು ಹುಲ್ಲು ಮತ್ತು ಸ್ಥಳೀಯ ಮೇವು ನೀಡಿ ಸಾಕಲಾಗುತ್ತದೆ. ಗೋಮೂತ್ರ ಮತ್ತು ಸಗಣಿಯನ್ನು ನೇರವಾಗಿ ಗೊಬ್ಬರಕ್ಕೆ ಮರುಬಳಸಿ ಜೀವಚಕ್ರವನ್ನು ಸಂಪೂರ್ಣಗೊಳಿಸುತ್ತೇವೆ.',
+
+    // About Section 3: Innovation & Commercial Impact
+    about_innov_badge: 'ಆವಿಷ್ಕಾರ & ಮಾರುಕಟ್ಟೆ ಸಂಪರ್ಕ',
+    about_innov_headline: 'ರೈತನಿಂದ ಗ್ರಾಹಕನಿಗೆ: ಅಂತರವನ್ನು ಕಡಿಮೆ ಮಾಡುವ ಹಾದಿ',
+    about_innov_subtitle:
+      'ಆಧುನಿಕ ಕೃಷಿ ಯಂತ್ರೋಪಕರಣಗಳು ಮತ್ತು ನೈಸರ್ಗಿಕ ಸಂಸ್ಕರಣಾ ಸೂತ್ರಗಳನ್ನು ಬೆಸೆದು ಸುಸ್ಥಿರ ಮೌಲ್ಯ ಸೃಷ್ಟಿ.',
+    about_innov_mech_title: 'ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಯಾಂತ್ರೀಕರಣ (Smart Mechanisation)',
+    about_innov_mech_desc:
+      'ಚಾಫ್ ಕಟ್ಟರ್, ಬ್ರಷ್ ಕಟ್ಟರ್, ಕಾಂಪೋಸ್ಟ್ ಸ್ಕ್ರೀನರ್ ಮತ್ತು ಮಿನಿ ಟಿಲ್ಲರ್‌ನಂತಹ ಆಧುನಿಕ ಯಂತ್ರಗಳನ್ನು ಅಳವಡಿಸಿಕೊಂಡು, ಕೃಷಿಯಲ್ಲಿ ದೈಹಿಕ ಶ್ರಮವನ್ನು ಕಡಿಮೆ ಮಾಡಿ ಉತ್ಪಾದಕತೆಯನ್ನು ಹೆಚ್ಚಿಸಬಹುದು ಎಂದು ಸಾಬೀತುಪಡಿಸಲಾಗಿದೆ.',
+    about_innov_gouri_title: 'ಗೌರಿ ಗೊಬ್ಬರ (Gouri Gobbara Trademark)',
+    about_innov_gouri_desc:
+      'ನಮ್ಮ ನೋಂದಾಯಿತ ಟ್ರೇಡ್‌ಮಾರ್ಕ್ ಅಡಿಯಲ್ಲಿ, ರಾಸಾಯನಿಕಗಳಿಂದ ದಣಿದ ಮಣ್ಣಿಗೆ ಮರುಜೀವ ನೀಡಲು ಪ್ರೀಮಿಯಂ ಸಾವಯವ ಗೊಬ್ಬರ, ಎರೆಹುಳು ಗೊಬ್ಬರ ಮತ್ತು ನೈಸರ್ಗಿಕ ಜೈವಿಕ ಪೂರಕಗಳನ್ನು ವೈಜ್ಞಾನಿಕವಾಗಿ ಉತ್ಪಾದಿಸಲಾಗುತ್ತದೆ.',
+    about_innov_daisika_title: 'ಡೈಸಿಕಾ ಸಹಭಾಗಿತ್ವ (The Daisika Alliance)',
+    about_innov_daisika_desc:
+      'ಸುಸ್ಥಿರ ಪರಿಸರ ಕಂಪನಿಯಾದ "ಡೈಸಿಕಾ" (Daisika) ಜೊತೆಗೂಡಿ, ಪ್ರಮಾಣೀಕೃತ ವಿಷಮುಕ್ತ ಆಹಾರವನ್ನು ನಗರ ಪ್ರದೇಶದ ಗ್ರಾಹಕರಿಗೆ ನೇರವಾಗಿ ಮತ್ತು ಪಾರದರ್ಶಕವಾಗಿ ತಲುಪಿಸುವ ವಿಶ್ವಾಸಾರ್ಹ ಸರಬರಾಜು ಜಾಲ ನಿರ್ಮಿಸಲಾಗಿದೆ.',
+    about_innov_urban_title: 'ನಗರ ಕೃಷಿ & ಟೆರೇಸ್ ಗಾರ್ಡನಿಂಗ್ (Urban Agriculture)',
+    about_innov_urban_desc:
+      'ಕೃಷಿಯು ಕೇವಲ ಹಳ್ಳಿಗಳಿಗೆ ಸೀಮಿತವಲ್ಲ ಎಂಬುದನ್ನು ಸಾಬೀತುಪಡಿಸಲು, ಧಾರವಾಡ ನಗರದ ಹೃದಯಭಾಗದಲ್ಲಿ ಅಧಿಕ ಇಳುವರಿಯ ಟೆರೇಸ್ ತರಕಾರಿ ತೋಟಗಳನ್ನು ವಿನ್ಯಾಸಗೊಳಿಸಿ ನಗರವಾಸಿಗಳಲ್ಲಿ ಆಹಾರ ಸ್ವಾವಲಂಬನೆ ಮೂಡಿಸಲಾಗುತ್ತಿದೆ.',
+
+    // About Section 4: Keynote Quote & Mission
+    about_quote_text:
+      'ಕೃಷಿ ಎಂಬುದು ಕೇವಲ ಹಣಕಾಸಿನ ಹೂಡಿಕೆಯಲ್ಲ; ಇದು ನಿಮ್ಮ ಸಂಪೂರ್ಣ ವೈಯಕ್ತಿಕ ತೊಡಗಿಸಿಕೊಳ್ಳುವಿಕೆಯನ್ನು ಬೇಡುತ್ತದೆ. ನಿಮ್ಮ ಬಂಡವಾಳ ಹೂಡುವ ಮೊದಲು, ಮಣ್ಣನ್ನು, ಋತುಮಾನಗಳನ್ನು ಮತ್ತು ಹೊಲದ ವಾಸ್ತವತೆಯನ್ನು ಆಳವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಮಯ ಮೀಸಲಿಡಿ.',
+    about_quote_author: 'ಗೌರಿಶಂಕರ್ ಕರೋಶಿ',
+    about_quote_author_role: 'ಕೃಷಿ & ಜೈವಿಕ ಇಂಜಿನಿಯರ್ (NCSU, USA), ಸಂಸ್ಥಾಪಕರು - ಗೌರಿ ಗೊಬ್ಬರ',
+    about_mission_p1:
+      'ಇಂದು ಗೌರಿಶಂಕರ್ ಅವರು ಕೃಷಿ ಸಲಹೆಗಾರರಾಗಿ, ಪ್ರಮುಖ ಉಪನ್ಯಾಸಕರಾಗಿ ಮತ್ತು ಯೂಟ್ಯೂಬ್ ಹಾಗೂ ಫೇಸ್‌ಬುಕ್ ಮೂಲಕ ಡಿಜಿಟಲ್ ಕಂಟೆಂಟ್ ಕ್ರಿಯೇಟರ್ ಆಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದಾರೆ. ಯುವ ವೃತ್ತಿಪರರು ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ರೈತರು ರಾಸಾಯನಿಕಗಳ ಮೇಲಿನ ಅವಲಂಬನೆಯನ್ನು ಕಡಿಮೆ ಮಾಡಲು, ಸಾಮಾನ್ಯ ನಿರ್ವಹಣಾ ತಪ್ಪುಗಳನ್ನು ತಪ್ಪಿಸಲು ಮತ್ತು ಪ್ರಕೃತಿಗೆ ಹತ್ತಿರವಾಗಿ ಆರ್ಥಿಕವಾಗಿ ಸ್ವಾವಲಂಬಿ ಭವಿಷ್ಯವನ್ನು ನಿರ್ಮಿಸಲು ಅವರು ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತಾರೆ.',
+    about_cta_consult_whatsapp: 'ಕೃಷಿ ಸಲಹೆ / ಫಾರ್ಮ್ ಭೇಟಿಗಾಗಿ ವಾಟ್ಸಾಪ್ ಮಾಡಿ',
+    about_cta_explore_products: 'ಗೌರಿ ಗೊಬ್ಬರ ಉತ್ಪನ್ನಗಳನ್ನು ವೀಕ್ಷಿಸಿ',
+    about_cta_visit_farm: 'ಮನಗುಂಡಿ ಫಾರ್ಮ್ ಭೇಟಿ',
+    about_cta_connect_title: 'ಸಲಹೆ ಮತ್ತು ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಸಂಪರ್ಕಿಸಿ',
+    about_cta_connect_subtitle:
+      'ವಿಷಮುಕ್ತ ಕೃಷಿ, ತೋಟಗಾರಿಕೆ ನಿರ್ವಹಣೆ ಅಥವಾ ಸಾವಯವ ಗೊಬ್ಬರ ಬಳಕೆಯ ಬಗ್ಗೆ ಗೌರಿಶಂಕರ್ ಕರೋಶಿ ಅವರೊಂದಿಗೆ ನೇರವಾಗಿ ಚರ್ಚಿಸಿ.',
+
+    // Admin Portal
+    admin_portal_title: 'ಗೌರಿ ಗೊಬ್ಬರ ನಿರ್ವಾಹಕ ಪೋರ್ಟಲ್',
+    admin_portal_subtitle: 'Gouri Gobbara • Dharwad Agricultural Admin',
+    admin_view_website: 'ವೆಬ್‌ಸೈಟ್ ವೀಕ್ಷಿಸಿ ↗',
+    admin_pin_info: 'ಪಿನ್ ಮಾಹಿತಿ',
+    admin_logout: 'ಲಾಗ್ ಔಟ್',
+    admin_active_products: 'ಸಕ್ರಿಯ ಉತ್ಪನ್ನಗಳು',
+    admin_categories: 'ವಿಭಾಗಗಳು',
+    admin_whatsapp_number: 'WhatsApp ಆರ್ಡರ್ ಸಂಖ್ಯೆ',
+    admin_search_placeholder: 'ಉತ್ಪನ್ನದ ಹೆಸರು ಅಥವಾ ಕೋಡ್ ಹುಡುಕಿ...',
+    admin_add_product: '+ ಹೊಸ ಗೊಬ್ಬರ ಉತ್ಪನ್ನ ಸೇರಿಸಿ',
+    admin_published_products: 'ಪ್ರಕಟಿತ ಉತ್ಪನ್ನಗಳ ಪಟ್ಟಿ',
+    admin_published_desc: 'ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಪ್ರಸ್ತುತ ಗ್ರಾಹಕರಿಗೆ ಗೋಚರಿಸುವ ಎಲ್ಲಾ ಗೊಬ್ಬರಗಳು',
+    admin_refresh_list: 'ಪಟ್ಟಿ ರಿಫ್ರೆಶ್ ಮಾಡಿ',
+    admin_loading: 'ಉತ್ಪನ್ನಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...',
+    admin_no_products: 'ಯಾವುದೇ ಉತ್ಪನ್ನ ಕಂಡುಬಂದಿಲ್ಲ. ಹೊಸ ಉತ್ಪನ್ನ ಸೇರಿಸಲು ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.',
+    admin_edit: 'ತಿದ್ದುಪಡಿ',
+    admin_delete: 'ಅಳಿಸಿ',
+    admin_delete_confirm: 'ಈ ಉತ್ಪನ್ನವನ್ನು ಖಚಿತವಾಗಿ ಅಳಿಸಬೇಕೇ?',
+    admin_packaging_label: 'ಪ್ಯಾಕಿಂಗ್:',
+    admin_modal_add_title: 'ಹೊಸ ಗೊಬ್ಬರ ಉತ್ಪನ್ನ ಸೇರಿಸಿ',
+    admin_modal_edit_title: 'ಉತ್ಪನ್ನ ತಿದ್ದುಪಡಿ',
+    admin_modal_desc: 'ನಿಮ್ಮ ನೈಸರ್ಗಿಕ ಗೊಬ್ಬರದ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ನೇರವಾಗಿ ಪ್ರಕಟಿಸಿ.',
+    admin_field_photo: 'ಉತ್ಪನ್ನದ ಫೋಟೋ (Product Photo) *',
+    admin_photo_note: 'ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡದಿದ್ದಲ್ಲಿ, ಬಲಬದಿಯ ಚೌಕಟ್ಟಿನಲ್ಲಿ ಉತ್ಪನ್ನದ ಹೆಸರಿರುವ ಡಿಫಾಲ್ಟ್ ಗೌರಿ ಗೊಬ್ಬರ ಬ್ಯಾಗ್ ಚಿತ್ರವು ತಾನಾಗಿಯೇ ಪ್ರದರ್ಶನಗೊಳ್ಳುತ್ತದೆ.',
+    admin_choose_photo: 'ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ',
+    admin_field_name: 'ಉತ್ಪನ್ನದ ಹೆಸರು (ಕನ್ನಡ) *',
+    admin_field_name_placeholder: 'ಉದಾ: ಗೌರಿ ಗೊಬ್ಬರ (40 kg Sack)',
+    admin_field_name_en: 'ಉತ್ಪನ್ನದ ಹೆಸರು (English)',
+    admin_field_name_en_placeholder: 'e.g. Gouri Gobbara (40 kg Sack)',
+    admin_field_code: 'ಉತ್ಪನ್ನದ ಕೋಡ್ (Product Code) *',
+    admin_field_subtitle: 'ಒಂದು ಸಾಲಿನ ವಿವರಣೆ (ಕನ್ನಡ)',
+    admin_field_subtitle_placeholder: 'ಉದಾ: 100% ನೈಸರ್ಗಿಕ ಸಾವಯವ ಗೊಬ್ಬರ',
+    admin_field_subtitle_en: 'ಒಂದು ಸಾಲಿನ ವಿವರಣೆ (English)',
+    admin_field_subtitle_en_placeholder: 'e.g. 100% Natural Organic Manure',
+    admin_field_category: 'ವಿಭಾಗ (Category)',
+    admin_field_orig_price: 'ಮೂಲ ಬೆಲೆ (Original Price ₹) *',
+    admin_field_disc_price: 'ರಿಯಾಯಿತಿ ಬೆಲೆ (Offer Price ₹) *',
+    admin_auto_discount: 'ಸ್ವಯಂಚಾಲಿತ ರಿಯಾಯಿತಿ:',
+    admin_packaging_sizes: 'ಪ್ಯಾಕಿಂಗ್ ಗಾತ್ರಗಳು (ಆಯ್ಕೆಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ):',
+    admin_specs_heading: 'ಕೃಷಿ ತಾಂತ್ರಿಕ ವಿವರಣೆ (Specifications)',
+    admin_spec_packaging: 'ಪ್ಯಾಕಿಂಗ್ ವಿವರ',
+    admin_spec_form: 'ರೂಪ (Form)',
+    admin_spec_crops: 'ಸೂಕ್ತ ಬೆಳೆಗಳು',
+    admin_spec_dosage: 'ಬಳಕೆ ಪ್ರಮಾಣ',
+    admin_spec_shelf_life: 'ಬಾಳಿಕೆ ಅವಧಿ',
+    admin_spec_origin: 'ಉತ್ಪಾದನಾ ಸ್ಥಳ',
+    admin_spec_composition: 'ಸಂಯೋಜನೆ & ಘಟಕಗಳು',
+    admin_desc_heading: 'ಉತ್ಪನ್ನದ ವಿವರಣೆ (Description)',
+    admin_desc_placeholder: 'ಗೊಬ್ಬರದ ಪ್ರಯೋಜನಗಳು, ಮಣ್ಣಿನ ಫಲವತ್ತತೆ...',
+    admin_research_heading: 'ಸಂಶೋಧನೆ & ಸಂಸ್ಥಾಪಕರ ಹಿನ್ನೆಲೆ',
+    admin_research_placeholder: 'ಗೌರಿಶಂಕರ ಕರೋಶಿ ಅವರ ಆವಿಷ್ಕಾರ...',
+    admin_badge_bestseller: 'Best Seller ಬ್ಯಾಡ್ಜ್',
+    admin_badge_new: 'New Arrival ಬ್ಯಾಡ್ಜ್',
+    admin_badge_featured: 'ಮುಖಪುಟದಲ್ಲಿ ಪ್ರದರ್ಶಿಸಿ (Featured)',
+    admin_cancel: 'ರದ್ದುಮಾಡಿ',
+    admin_submit_saving: 'ಉಳಿಸಲಾಗುತ್ತಿದೆ...',
+    admin_submit_update: 'ಉತ್ಪನ್ನ ನವೀಕರಿಸಿ',
+    admin_submit_publish: 'ಉತ್ಪನ್ನ ಪ್ರಕಟಿಸಿ',
+    admin_login_title: 'ಗೌರಿ ಗೊಬ್ಬರ ನಿರ್ವಾಹಕ ಲಾಗಿನ್',
+    admin_login_subtitle: 'ಸುರಕ್ಷಿತ ಧಾರವಾಡ ಕೃಷಿ ನಿರ್ವಹಣಾ ಪೋರ್ಟಲ್',
+    admin_login_pin_label: 'ನಿರ್ವಾಹಕ ಭದ್ರತಾ ಪಿನ್ (Security PIN):',
+    admin_login_unlock_btn: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ (Unlock Dashboard)',
+    admin_login_back_home: '← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ (Back to Website)',
+    admin_toast_saved: 'ಉತ್ಪನ್ನವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!',
+    admin_toast_deleted: 'ಉತ್ಪನ್ನವನ್ನು ಅಳಿಸಲಾಗಿದೆ!',
+    admin_toast_delete_failed: 'ಉತ್ಪನ್ನ ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ',
+    admin_toast_load_failed: 'ಉತ್ಪನ್ನಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ',
+    admin_pin_save: 'ಉಳಿಸಿ',
+    admin_pin_cancel: 'ರದ್ದು',
+    admin_pin_label: 'ಪಿನ್:',
+    admin_pin_placeholder: 'ADMIN_PIN ಪರಿಸರ ಚರದಿಂದ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ',
+  },
+
+  en: {
+    // Nav
+    nav_home: 'Home',
+    nav_about: 'About Founder',
+    nav_products: 'Products',
+    nav_categories: 'Categories',
+    nav_soil_science: 'Soil Science',
+    nav_dosage_guide: 'Dosage Guide',
+    nav_contact: 'Contact',
+    nav_benefits: 'Benefits',
+    nav_admin: 'Admin',
+    nav_quick_order: 'Order',
+    nav_quick_order_full: 'Order List',
+    nav_direct_enquiry: 'WhatsApp',
+    nav_direct_enquiry_full: 'WhatsApp Inquiry',
+    nav_language: 'Language',
+
+    // Hero
+    hero_badge: 'Dharwad Agri Research • 100% Natural',
+    hero_title_prefix: 'Less Water,',
+    hero_title_highlight: 'Higher Yield',
+    hero_title_suffix: 'Natural Organic Manure',
+    hero_desc:
+      'Innovated by agricultural researcher Gourishankar Karoshi (Dharwad). Enhances biological soil fertility, retains moisture, and nurtures resilient, disease-free crops.',
+    hero_btn_explore: 'Explore Products',
+    hero_btn_guide: 'Crop Dosage Guide',
+    hero_badge_water: '+35% Moisture Retention',
+    hero_badge_water_sub: 'Green Even in Drought',
+    hero_badge_microbe: '10⁸ CFU/g Microbes',
+    hero_badge_microbe_sub: 'Active Soil Biology',
+    hero_badge_weed: '100% Weed-Free',
+    hero_badge_weed_sub: 'Thermal Aerobic Cured',
+    hero_badge_dharwad: 'From Farmer to Farmer',
+    hero_badge_dharwad_sub: 'Dharwad Production',
+    hero_showcase_badge: 'Flagship Product',
+    hero_sample_pack: '40 kg Heavy-Duty Sack',
+    hero_btn_add: 'Add to Order',
+
+    // Categories
+    cat_section_title: 'Featured Categories',
+    cat_section_subtitle:
+      'Select natural organic nutrients tailored for your farmland, orchards, and home terrace garden',
+    cat_view_category: 'View Products →',
+
+    // Catalog
+    catalog_title_prefix: 'Gouri Gobbara',
+    catalog_title_highlight: 'Organic Products',
+    catalog_subtitle: 'Every sack is lab-tested, weed-seed free, and packed with bio-active nutrients.',
+    catalog_search_placeholder: 'Search product name, crop, or code (e.g. 40 kg, Sugarcane)...',
+    catalog_all: 'All Products',
+    catalog_sort_featured: 'Featured',
+    catalog_sort_price_low: 'Price: Low to High',
+    catalog_sort_price_high: 'Price: High to Low',
+    catalog_sort_discount: 'Highest Savings',
+    catalog_empty_title: 'No Products Found',
+    catalog_empty_desc: 'Please try another search keyword or category filter.',
+    catalog_reset: 'Reset Filter',
+    catalog_showing: 'Showing:',
+    catalog_products_count: 'Products',
+
+    // Product Card & Details
+    product_pack_size: 'Pack Size:',
+    product_in_stock: 'In Stock',
+    product_made_to_order: 'Made to Order',
+    product_out_of_stock: 'Out of Stock',
+    product_add_to_order: 'Add to Order',
+    product_added: 'Added ✓',
+    product_enquire_whatsapp: 'WhatsApp Inquiry',
+    product_view_details: 'View Details',
+    product_crops: 'Suitable Crops:',
+    product_dosage: 'Dosage:',
+    product_shelf_life: 'Shelf Life:',
+    product_origin: 'Origin:',
+    product_composition: 'Composition:',
+    product_packaging: 'Packaging:',
+    product_form: 'Form:',
+    product_tab_details: 'Overview',
+    product_tab_specs: 'Specifications',
+    product_tab_dosage: 'Application Guide',
+    product_tab_research: 'Research Background',
+    product_quantity: 'Quantity',
+    product_estimated_price: 'Estimated Price',
+    product_back: '← Back to Products',
+    product_reviews: 'Reviews',
+
+    // Dosage Guide Modal
+    guide_modal_title: 'Crop-Wise Application & Dosage Guide',
+    guide_modal_subtitle: 'Conserve Water • Higher Yield • Natural Disease Resistance',
+    guide_col_crop: 'Crop / Plant Type',
+    guide_col_dosage: 'Recommended Dosage',
+    guide_col_method: 'Application Method',
+    guide_col_timing: 'Best Timing',
+    guide_col_benefit: 'Key Benefit',
+    guide_pot_formula_title: 'Terrace & Potting Soil Formula',
+    guide_pot_formula_desc:
+      '30% Gouri Garden Manure + 50% Garden Soil + 20% Cocopeat. Mix into topsoil upon planting or add 2 spoons monthly.',
+    guide_benefits_title: '6 Natural Powers of Gouri Gobbara',
+    guide_close: 'Close',
+    guide_whatsapp_consult: 'Consult via WhatsApp',
+
+    // Synergy & Process Section
+    synergy_badge: 'Scientific Composting Process',
+    synergy_title_prefix: 'Soil Biology & ',
+    synergy_title_highlight: 'Biological Synergy',
+    synergy_subtitle:
+      '4-stage science-backed composting technology developed under researcher Gourishankar Karoshi',
+    synergy_stage1_title: '1. Indigenous Cow Dung Base',
+    synergy_stage1_desc:
+      'Collected from local indigenous cows with high biological organic carbon and root-friendly microbes.',
+    synergy_stage2_title: '2. Aerobic Thermal Curing',
+    synergy_stage2_desc:
+      'Composted at 55°C to 65°C over 90 days, completely eliminating weed seeds, harmful fungi, and plant pathogens.',
+    synergy_stage3_title: '3. Beneficial Inoculation',
+    synergy_stage3_desc:
+      'Enriched with Trichoderma, Azotobacter for nitrogen fixation, and Phosphate Solubilizing Bacteria (PSB).',
+    synergy_stage4_title: '4. Fine Granulation & Curing',
+    synergy_stage4_desc:
+      'Processed into uniform granules and packed in heavy-duty moisture-proof sacks for effortless farm broadcasting.',
+    synergy_footer_title: 'Lab-Tested Natural Organic Manure',
+    synergy_footer_desc:
+      'Chemical-free, weed-seed free, and enriched with balanced organic N-P-K nutrients to revitalize living soil.',
+
+    // WhatsApp Banner
+    banner_badge: 'Direct WhatsApp Ordering',
+    banner_title: 'Order Easily in Just 3 Simple Steps',
+    banner_subtitle:
+      'No online payment gateway needed. Speak directly on WhatsApp to arrange farm dispatch, driver pickup, or truck loads.',
+    banner_step1_title: '1. Select Products',
+    banner_step1_desc: 'Pick your required sack quantities or garden packs and add to your order list.',
+    banner_step2_title: '2. Enter Location Details',
+    banner_step2_desc: 'Provide your village, taluk, or delivery address and required quantity.',
+    banner_step3_title: '3. Send on WhatsApp',
+    banner_step3_desc: 'Review the auto-generated order message and send it directly to our team.',
+    banner_btn_open_drawer: 'Open Order List Now',
+    banner_btn_direct_chat: 'Direct WhatsApp Chat',
+    banner_guarantee: 'Direct from Dharwad Farm • No Middlemen • 100% Pure Organic Manure',
+
+    // Testimonials
+    testi_badge: 'Farmer & Grower Feedback',
+    testi_title_prefix: 'From Farmers to Farmers',
+    testi_title_highlight: 'Real Proven Results',
+    testi_subtitle:
+      'Real testimonials from sugarcane, arecanut, vegetable farmers, and terrace gardeners across Karnataka.',
+
+    // Order Drawer
+    drawer_title: 'Your Order List',
+    drawer_empty_title: 'Your Order List is Empty',
+    drawer_empty_desc: 'Explore natural organic manure and garden packs to add to your inquiry list.',
+    drawer_btn_browse: 'Browse Products',
+    drawer_pack: 'Pack:',
+    drawer_clear_all: 'Clear List',
+    drawer_customer_info_title: 'Customer Details (Optional)',
+    drawer_customer_name: 'Your Name',
+    drawer_customer_name_placeholder: 'e.g. Basavaraj Patil',
+    drawer_customer_city: 'Village / Taluk / City',
+    drawer_customer_city_placeholder: 'e.g. Dharwad, Hubli, Belgaum...',
+    drawer_customer_phone: 'Mobile Number (Optional)',
+    drawer_customer_phone_placeholder: 'e.g. 9876543210',
+    drawer_customer_address: 'Delivery Address (Optional)',
+    drawer_customer_address_placeholder: 'Farm location, landmark, or house address...',
+    drawer_customer_notes: 'Farming Notes / Crop Details',
+    drawer_customer_notes_placeholder: 'e.g. Need 60 sacks for 5 acres of sugarcane...',
+    drawer_subtotal_estimate: 'Estimated Subtotal',
+    drawer_savings: 'Savings',
+    drawer_btn_send_whatsapp: 'Send Order on WhatsApp',
+    drawer_disclaimer:
+      '* Note: Transport charges and final delivery arrangements will be confirmed directly on WhatsApp. No online payment required.',
+
+    // Footer
+    footer_brand_tagline: 'Less Water, Higher Yield • 100% Natural Organic Manure',
+    footer_brand_desc:
+      'Innovated by agricultural researcher Gourishankar Karoshi. A trusted soil-health solution for farmers seeking resilient and abundant crops.',
+    footer_categories: 'Categories',
+    footer_quick_links: 'Quick Links',
+    footer_contact_hub: 'Hub & Contact',
+    footer_hub_address: 'Dharwad, Karnataka',
+    footer_timing: 'Mon - Sat: 8:00 AM - 7:00 PM',
+    footer_whatsapp_order: 'WhatsApp Order:',
+    footer_phone_order: 'Direct Phone:',
+    footer_copyright: 'Gouri Gobbara. All rights reserved.',
+    footer_disclaimer:
+      'Orders are accepted exclusively via direct WhatsApp communication. No online payments on website.',
+    footer_select_language: 'Language',
+
+    // About Gourishankar Karoshi Page
+    about_page_title: 'About Gourishankar Karoshi | Toxin-Free Farming Innovator',
+    about_page_meta_desc:
+      'Discover how agricultural engineer Gourishankar Karoshi transitioned from global biological engineering to building a sustainable, 100% chemical-free integrated farm in Dharwad.',
+    about_hero_badge: "Our Founder's Story",
+    about_hero_headline: 'Engineering a life close to nature.',
+    about_hero_tagline: 'Bridging Biotechnology & Field Realities for a Sustainable Tomorrow',
+    about_bio_p1:
+      'Is it possible for a city lad with absolutely no rural background to step onto the field and build a thriving agricultural ecosystem? Gourishankar Basavaraj Karoshi proved that with scientific precision and deep dedication, it is.',
+    about_bio_p2:
+      'After completing his B.E. in Biotechnology in India and earning an M.S. in Biological & Agricultural Engineering from North Carolina State University (NCSU), Gourishankar returned to his roots in Dharwad, Karnataka. Driven by a lifelong passion for ecological sustainability, he veered off the conventional corporate tech path to build something that truly matters: a self-sustained, 100% chemical-free integrated farming model that serves both the earth and society.',
+    about_credentials_title: 'Academic & Agricultural Credentials',
+    about_cred_ms: 'M.S. in Biological & Agricultural Engineering',
+    about_cred_ms_sub: 'North Carolina State University (NCSU), USA',
+    about_cred_be: 'B.E. in Biotechnology',
+    about_cred_be_sub: 'Visvesvaraya Technological University, India',
+    about_cred_farm: '3.5-Acre Zero-Chemical Integrated Farm',
+    about_cred_farm_sub: 'Managundi Village, Dharwad, Karnataka',
+
+    // About Section 2: Farm Ecosystem
+    about_eco_badge: 'Farm Ecosystem',
+    about_eco_headline: 'A Symphony of Nature and Science',
+    about_eco_subtitle:
+      'Located near Managundi village in Dharwad, our integrated farm operates on a zero-chemical, high-yield mixed cropping blueprint across 3.5 acres of beautifully managed land. We believe that biodiversity is the ultimate shield against crop failure and soil degradation.',
+    about_eco_hort_title: 'Premium Horticulture',
+    about_eco_hort_badge: 'Chemical-Free Fruits & Vegetables',
+    about_eco_hort_desc:
+      'We cultivate a vibrant variety of chemical-free fruits including pomegranate, coconut, banana, jackfruit, lemon, sapota, guava, and mango alongside fresh seasonal vegetables grown for local consumption.',
+    about_eco_forest_title: 'Commercial Forestry',
+    about_eco_forest_badge: 'Ecosystem Balance & Windbreaks',
+    about_eco_forest_desc:
+      'Interspersed throughout our fields are high-value forestry species like Teak, Silver Oak, Neem, and Mahogany, creating a natural canopy, acting as windbreaks, and restoring the natural ecosystem.',
+    about_eco_dairy_title: 'Integrated Dairy',
+    about_eco_dairy_badge: 'Murrah & Jaffarabadi Breeds',
+    about_eco_dairy_desc:
+      'Home to high-yielding Murrah and Jaffarabadi dairy breeds. By feeding our cattle organic green grass alongside locally sourced fodder, we close the loop—using livestock waste for rich soil fertility.',
+
+    // About Section 3: Innovation & Commercial Impact
+    about_innov_badge: 'Innovation & Commercial Impact',
+    about_innov_headline: 'Bridging the Gap: Farm to Consumer',
+    about_innov_subtitle:
+      'Smart agricultural mechanization paired with natural biological processing to build sustainable farm value.',
+    about_innov_mech_title: 'Smart Mechanisation',
+    about_innov_mech_desc:
+      'Incorporating modern tools like chaff cutters, brush cutters, compost screeners, and mini tillers to prove that smart engineering can reduce heavy physical strain and optimize farm labor.',
+    about_innov_gouri_title: 'Gouri Gobbara',
+    about_innov_gouri_desc:
+      'Under our registered trademark, we process premium organic manures, vermicompost, and natural biological supplements designed to breathe life back into tired, chemical-dependent soils.',
+    about_innov_daisika_title: 'The Daisika Alliance',
+    about_innov_daisika_desc:
+      'We actively collaborate with Daisika, a sustainable ecosystem private limited company, to build reliable, transparent supply chains that deliver verified, toxic-free food straight to urban consumers.',
+    about_innov_urban_title: 'Urban Agriculture',
+    about_innov_urban_desc:
+      'Proving that agriculture has no boundaries, we also design and maintain high-yield terrace vegetable gardens right in the heart of Dharwad city to inspire urban self-reliance.',
+
+    // About Section 4: Keynote Quote & Mission
+    about_quote_text:
+      'Agriculture is not just about financial investment; it demands your absolute personal involvement. Before you invest your capital, take the time to deeply understand the soil, the cycles, and the realities of the field.',
+    about_quote_author: 'Gourishankar Karoshi',
+    about_quote_author_role: 'Biological & Agricultural Engineer (NCSU, USA), Founder - Gouri Gobbara',
+    about_mission_p1:
+      'Today, Gourishankar serves as an agrarian consultant, keynote speaker, and digital content creator via YouTube and Facebook. He dedicates his time to helping young professionals and traditional farmers reduce chemical dependency, avoid common management mistakes, and build financially independent futures close to nature.',
+    about_cta_consult_whatsapp: 'Connect for Farm Guidance on WhatsApp',
+    about_cta_explore_products: 'Explore Gouri Gobbara Products',
+    about_cta_visit_farm: 'Managundi Farm Visit',
+    about_cta_connect_title: 'Connect for Guidance & Farm Visits',
+    about_cta_connect_subtitle:
+      'Discuss chemical-free transition, orchard management, or Gouri Gobbara manure application directly with Gourishankar Karoshi.',
+
+    // Admin Portal
+    admin_portal_title: 'Gouri Gobbara Admin Portal',
+    admin_portal_subtitle: 'Gouri Gobbara • Dharwad Agricultural Admin',
+    admin_view_website: 'View Website ↗',
+    admin_pin_info: 'PIN Info',
+    admin_logout: 'Logout',
+    admin_active_products: 'Active Products',
+    admin_categories: 'Categories',
+    admin_whatsapp_number: 'WhatsApp Order Number',
+    admin_search_placeholder: 'Search product name or code...',
+    admin_add_product: '+ Add New Product',
+    admin_published_products: 'Published Products List',
+    admin_published_desc: 'All fertilizers currently visible to customers on website',
+    admin_refresh_list: 'Refresh List',
+    admin_loading: 'Loading products...',
+    admin_no_products: 'No products found. Click above to add a new product.',
+    admin_edit: 'Edit',
+    admin_delete: 'Delete',
+    admin_delete_confirm: 'Are you sure you want to delete this product?',
+    admin_packaging_label: 'Packaging:',
+    admin_modal_add_title: 'Add New Fertilizer Product',
+    admin_modal_edit_title: 'Edit Product',
+    admin_modal_desc: 'Enter your natural fertilizer details to publish directly on the website.',
+    admin_field_photo: 'Product Photo *',
+    admin_photo_note: 'If no photo is uploaded, the default Gouri Gobbara bag mockup with the product name will be displayed automatically.',
+    admin_choose_photo: 'Choose Photo',
+    admin_field_name: 'Product Name (Kannada) *',
+    admin_field_name_placeholder: 'e.g. ಗೌರಿ ಗೊಬ್ಬರ (40 kg Sack)',
+    admin_field_name_en: 'Product Name (English)',
+    admin_field_name_en_placeholder: 'e.g. Gouri Gobbara (40 kg Sack)',
+    admin_field_code: 'Product Code *',
+    admin_field_subtitle: 'One-line Subtitle (Kannada)',
+    admin_field_subtitle_placeholder: 'e.g. 100% ನೈಸರ್ಗಿಕ ಸಾವಯವ ಗೊಬ್ಬರ',
+    admin_field_subtitle_en: 'One-line Subtitle (English)',
+    admin_field_subtitle_en_placeholder: 'e.g. 100% Natural Organic Manure',
+    admin_field_category: 'Category',
+    admin_field_orig_price: 'Original Price (₹) *',
+    admin_field_disc_price: 'Offer Price (₹) *',
+    admin_auto_discount: 'Automatic Discount:',
+    admin_packaging_sizes: 'Packaging Sizes (Click to select):',
+    admin_specs_heading: 'Agricultural Technical Specifications',
+    admin_spec_packaging: 'Packaging Details',
+    admin_spec_form: 'Form',
+    admin_spec_crops: 'Suitable Crops',
+    admin_spec_dosage: 'Dosage / Application Rate',
+    admin_spec_shelf_life: 'Shelf Life',
+    admin_spec_origin: 'Origin',
+    admin_spec_composition: 'Composition & Ingredients',
+    admin_desc_heading: 'Product Description',
+    admin_desc_placeholder: 'Benefits of manure, soil health, application...',
+    admin_research_heading: 'Research & Founder Background',
+    admin_research_placeholder: 'Gourishankar Karoshi agricultural research...',
+    admin_badge_bestseller: 'Best Seller Badge',
+    admin_badge_new: 'New Arrival Badge',
+    admin_badge_featured: 'Show on Homepage (Featured)',
+    admin_cancel: 'Cancel',
+    admin_submit_saving: 'Saving...',
+    admin_submit_update: 'Update Product',
+    admin_submit_publish: 'Publish Product',
+    admin_login_title: 'Gouri Gobbara Admin Login',
+    admin_login_subtitle: 'Secure Dharwad Agri Management Portal',
+    admin_login_pin_label: 'Admin Security PIN:',
+    admin_login_unlock_btn: 'Unlock Dashboard',
+    admin_login_back_home: '← Back to Website',
+    admin_toast_saved: 'Product saved successfully!',
+    admin_toast_deleted: 'Product deleted successfully!',
+    admin_toast_delete_failed: 'Failed to delete product',
+    admin_toast_load_failed: 'Failed to load products list',
+    admin_pin_save: 'Save',
+    admin_pin_cancel: 'Cancel',
+    admin_pin_label: 'PIN:',
+    admin_pin_placeholder: 'Managed via ADMIN_PIN environment variable',
+  },
+};
+
+export function t(lang: Language, key: string, fallback?: string): string {
+  const dictionary = translations[lang] || translations.kn;
+  return dictionary[key] ?? fallback ?? key;
+}

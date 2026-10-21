@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Product, OrderItem, CustomerOrderDetails } from '@/types';
+import { Product, OrderItem, CustomerOrderDetails, Language } from '@/types';
 import { STORE_CONTACT } from '@/data/products';
 
 interface ToastState {
@@ -26,61 +26,70 @@ interface OrderContextType {
   customerDetails: CustomerOrderDetails;
   updateCustomerDetails: (details: Partial<CustomerOrderDetails>) => void;
   toast: ToastState | null;
+  showToast: (title: string, message: string, productName?: string) => void;
   hideToast: () => void;
-  generateWhatsAppOrderUrl: (overrideDetails?: Partial<CustomerOrderDetails>) => string;
-  generateSingleProductWhatsAppUrl: (product: Product, size: string, quantity: number) => string;
+  generateWhatsAppOrderUrl: (overrideDetails?: Partial<CustomerOrderDetails>, lang?: Language) => string;
+  generateSingleProductWhatsAppUrl: (product: Product, size: string, quantity: number, lang?: Language) => string;
+  isWhatsAppConfigured: boolean;
+  isHydrated: boolean;
 }
 
 const OrderContext = createContext<OrderContextType | undefined>(undefined);
 
-const LOCAL_STORAGE_KEY = 'jai_bhavani_order_list_v1';
-const LOCAL_STORAGE_CUSTOMER_KEY = 'jai_bhavani_customer_details_v1';
+const LOCAL_STORAGE_KEY = 'gouri_gobbara_order_list_v1';
+const LOCAL_STORAGE_CUSTOMER_KEY = 'gouri_gobbara_customer_details_v1';
 
 export function OrderProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<OrderItem[]>(() => {
-    if (typeof window === 'undefined') return [];
-    try {
-      const savedItems = localStorage.getItem(LOCAL_STORAGE_KEY);
-      return savedItems ? JSON.parse(savedItems) : [];
-    } catch {
-      return [];
-    }
+  const [items, setItems] = useState<OrderItem[]>([]);
+  const [customerDetails, setCustomerDetails] = useState<CustomerOrderDetails>({
+    name: '',
+    city: '',
+    phone: '',
+    deliveryAddress: '',
+    notes: '',
   });
-
-  const [customerDetails, setCustomerDetails] = useState<CustomerOrderDetails>(() => {
-    if (typeof window === 'undefined') {
-      return { name: '', city: '', phone: '', notes: '' };
-    }
-    try {
-      const savedCustomer = localStorage.getItem(LOCAL_STORAGE_CUSTOMER_KEY);
-      return savedCustomer
-        ? JSON.parse(savedCustomer)
-        : { name: '', city: '', phone: '', notes: '' };
-    } catch {
-      return { name: '', city: '', phone: '', notes: '' };
-    }
-  });
-
+  const [isHydrated, setIsHydrated] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
 
-  // Synchronize items to localStorage on client
+  // Load from localStorage on client once mounted (prevents SSR hydration mismatch)
   useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const savedItems = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (savedItems) {
+          setItems(JSON.parse(savedItems));
+        }
+      } catch {}
+
+      try {
+        const savedCustomer = localStorage.getItem(LOCAL_STORAGE_CUSTOMER_KEY);
+        if (savedCustomer) {
+          setCustomerDetails(JSON.parse(savedCustomer));
+        }
+      } catch {}
+
+      setIsHydrated(true);
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Synchronize items to localStorage on client ONLY after hydration
+  useEffect(() => {
+    if (!isHydrated) return;
     try {
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // Ignore
-    }
-  }, [items]);
+    } catch {}
+  }, [items, isHydrated]);
 
-  // Synchronize customer details to localStorage on client
+  // Synchronize customer details to localStorage on client ONLY after hydration
   useEffect(() => {
+    if (!isHydrated) return;
     try {
       localStorage.setItem(LOCAL_STORAGE_CUSTOMER_KEY, JSON.stringify(customerDetails));
-    } catch {
-      // Ignore
-    }
-  }, [customerDetails]);
+    } catch {}
+  }, [customerDetails, isHydrated]);
 
   const updateCustomerDetails = (details: Partial<CustomerOrderDetails>) => {
     setCustomerDetails((prev) => ({ ...prev, ...details }));
@@ -114,8 +123,8 @@ export function OrderProvider({ children }: { children: ReactNode }) {
     });
 
     showToast(
-      'Added to Order List',
-      `${product.name} (Size: ${size}) has been added to your order inquiry list.`,
+      'Order List Updated',
+      `${product.name} (${size}) has been added to your order inquiry list.`,
       product.name
     );
   };
@@ -160,72 +169,121 @@ export function OrderProvider({ children }: { children: ReactNode }) {
   const openDrawer = () => setIsDrawerOpen(true);
   const closeDrawer = () => setIsDrawerOpen(false);
 
-  const generateWhatsAppOrderUrl = (overrideDetails?: Partial<CustomerOrderDetails>): string => {
-    const customer = { ...customerDetails, ...overrideDetails };
+  const isWhatsAppConfigured = STORE_CONTACT.isWhatsAppConfigured();
 
-    let message = `✨ *JAI BHAVANI BANGLES - ORDER INQUIRY (SHRUTI)* ✨\n`;
+  const generateWhatsAppOrderUrl = (
+    overrideDetails?: Partial<CustomerOrderDetails>,
+    lang: Language = 'kn'
+  ): string => {
+    if (!isWhatsAppConfigured) {
+      return '';
+    }
+
+    const customer = { ...customerDetails, ...overrideDetails };
+    const isEn = lang === 'en';
+
+    let message = isEn
+      ? `🌿 *GOURI GOBBARA - ORDER INQUIRY* 🌿\n`
+      : `🌿 *ಗೌರಿ ಗೊಬ್ಬರ (GOURI GOBBARA) - ಆರ್ಡರ್ ವಿಚಾರಣೆ* 🌿\n`;
     message += `───────────────────────────────────────\n`;
-    message += `Namaste Shruti! I would like to order the following handcrafted bangles:\n\n`;
+    message += isEn
+      ? `Hello! I would like to place an order inquiry for Gouri Gobbara natural organic manure:\n\n`
+      : `ನಮಸ್ಕಾರ / Hello! ಗೌರಿ ಗೊಬ್ಬರ ಸಾವಯವ ಗೊಬ್ಬರಕ್ಕಾಗಿ ಆರ್ಡರ್ ವಿಚಾರಣೆ:\n\n`;
 
     if (items.length === 0) {
-      message += `(I am browsing your catalog and would like to inquire about customized handmade bangles.)\n\n`;
+      message += isEn
+        ? `(I am reviewing the Gouri Gobbara product catalogue and would like to inquire about agricultural manure availability and dosage.)\n\n`
+        : `(ನಾನು ಗೌರಿ ಗೊಬ್ಬರ ಉತ್ಪನ್ನಗಳ ಪಟ್ಟಿಯನ್ನು ನೋಡುತ್ತಿದ್ದು, ಲಭ್ಯತೆ ಮತ್ತು ಡೋಸೇಜ್ ಕುರಿತು ವಿಚಾರಿಸಲು ಬಯಸುತ್ತೇನೆ.)\n\n`;
     } else {
       items.forEach((item, index) => {
         const itemSubtotal = item.product.discountedPrice * item.quantity;
-        message += `${index + 1}. *${item.product.name}*\n`;
+        const itemName = isEn ? (item.product.nameEn || item.product.name) : item.product.name;
+        message += `${index + 1}. *${itemName}*\n`;
         message += `   • Code: *${item.product.code}*\n`;
-        message += `   • Bangle Size: *${item.size}*\n`;
-        message += `   • Quantity: *${item.quantity}*\n`;
-        message += `   • Price: ₹${item.product.discountedPrice.toLocaleString('en-IN')} each (Subtotal: ₹${itemSubtotal.toLocaleString('en-IN')})\n\n`;
+        message += `   • ${isEn ? 'Pack / Size' : 'ಪ್ಯಾಕ್ ಗಾತ್ರ'}: *${item.size}*\n`;
+        message += `   • ${isEn ? 'Quantity' : 'ಪ್ರಮಾಣ'}: *${item.quantity}*\n`;
+        message += `   • ${isEn ? 'Unit Price' : 'ದರ'}: ₹${item.product.discountedPrice.toLocaleString('en-IN')} (${isEn ? 'Subtotal' : 'ಒಟ್ಟು'}: ₹${itemSubtotal.toLocaleString('en-IN')})\n\n`;
       });
 
       message += `───────────────────────────────────────\n`;
-      message += `📦 *Total Pieces:* ${totalItems}\n`;
-      message += `💰 *Estimated Total:* ₹${subtotal.toLocaleString('en-IN')}\n`;
+      message += isEn
+        ? `📦 *Total Packs/Bags:* ${totalItems}\n`
+        : `📦 *ಒಟ್ಟು ಪ್ಯಾಕ್‌ಗಳು:* ${totalItems}\n`;
+      message += isEn
+        ? `💰 *Estimated Total:* ₹${subtotal.toLocaleString('en-IN')}\n`
+        : `💰 *ಅಂದಾಜು ಮೊತ್ತ:* ₹${subtotal.toLocaleString('en-IN')}\n`;
       if (totalSavings > 0) {
-        message += `🎉 *Special Discount Saved:* ₹${totalSavings.toLocaleString('en-IN')}\n`;
+        message += isEn
+          ? `🎉 *Special Savings:* ₹${totalSavings.toLocaleString('en-IN')}\n`
+          : `🎉 *ಉಳಿತಾಯ:* ₹${totalSavings.toLocaleString('en-IN')}\n`;
       }
       message += `───────────────────────────────────────\n\n`;
     }
 
-    message += `📋 *Customer Details:*\n`;
-    message += `• *Name:* ${customer.name?.trim() || 'Not specified'}\n`;
-    message += `• *City / Town:* ${customer.city?.trim() || 'Not specified'}\n`;
-    if (customer.notes?.trim()) {
-      message += `• *Custom Note / Sizing:* ${customer.notes.trim()}\n`;
+    message += isEn
+      ? `📋 *Customer & Delivery Details:*\n`
+      : `📋 *ಗ್ರಾಹಕರ ಮತ್ತು ಡೆಲಿವರಿ ವಿವರಗಳು:*\n`;
+    message += `• *${isEn ? 'Name' : 'ಹೆಸರು'}:* ${customer.name?.trim() || (isEn ? 'Not specified' : 'ತಿಳಿಸಿಲ್ಲ')}\n`;
+    if (customer.phone?.trim()) {
+      message += `• *${isEn ? 'Phone' : 'ಫೋನ್'}:* ${customer.phone.trim()}\n`;
     }
-    message += `\nPlease confirm availability, dispatch date, and UPI payment details. Dhanyavad! 🙏`;
+    message += `• *${isEn ? 'Village / City' : 'ಊರು / ನಗರ'}:* ${customer.city?.trim() || (isEn ? 'Not specified' : 'ತಿಳಿಸಿಲ್ಲ')}\n`;
+    if (customer.deliveryAddress?.trim()) {
+      message += `• *${isEn ? 'Delivery Address' : 'ವಿಳಾಸ'}:* ${customer.deliveryAddress.trim()}\n`;
+    }
+    if (customer.notes?.trim()) {
+      message += `• *${isEn ? 'Crops / Requirements' : 'ಬೆಳೆ / ಅಗತ್ಯತೆ'}:* ${customer.notes.trim()}\n`;
+    }
+    message += isEn
+      ? `\nPlease confirm availability, final pricing, and delivery/transport arrangements. Thank you! 🙏`
+      : `\nದಯವಿಟ್ಟು ಲಭ್ಯತೆ, ಅಂತಿಮ ದರ ಹಾಗೂ ಸಾಗಾಣಿಕೆ ವ್ಯವಸ್ಥೆಯನ್ನು ಖಚಿತಪಡಿಸಿ. ಧನ್ಯವಾದಗಳು! 🙏`;
 
     const encoded = encodeURIComponent(message);
-    return `https://wa.me/${STORE_CONTACT.whatsappNumber}?text=${encoded}`;
+    const cleanNumber = STORE_CONTACT.whatsappNumber.replace(/[^0-9]/g, '');
+    return `https://wa.me/${cleanNumber}?text=${encoded}`;
   };
 
   const generateSingleProductWhatsAppUrl = (
     product: Product,
     size: string,
-    quantity: number
+    quantity: number,
+    lang: Language = 'kn'
   ): string => {
+    if (!isWhatsAppConfigured) {
+      return '';
+    }
+
+    const isEn = lang === 'en';
+    const itemName = isEn ? (product.nameEn || product.name) : product.name;
     const itemTotal = product.discountedPrice * quantity;
-    let message = `✨ *JAI BHAVANI BANGLES - DIRECT INQUIRY (SHRUTI)* ✨\n`;
+
+    let message = isEn
+      ? `🌿 *GOURI GOBBARA - DIRECT PRODUCT INQUIRY* 🌿\n`
+      : `🌿 *ಗೌರಿ ಗೊಬ್ಬರ (GOURI GOBBARA) - ನೇರ ವಿಚಾರಣೆ* 🌿\n`;
     message += `───────────────────────────────────────\n`;
-    message += `Namaste Shruti! I want to order this specific handcrafted bangle:\n\n`;
-    message += `• *Product:* ${product.name}\n`;
+    message += isEn
+      ? `Hello! I would like to inquire about this Gouri Gobbara product:\n\n`
+      : `ನಮಸ್ಕಾರ / Hello! ಈ ಉತ್ಪನ್ನದ ಕುರಿತು ವಿಚಾರಿಸಲು ಬಯಸುತ್ತೇನೆ:\n\n`;
+    message += `• *${isEn ? 'Product' : 'ಉತ್ಪನ್ನ'}:* ${itemName}\n`;
     message += `• *Code:* ${product.code}\n`;
-    message += `• *Selected Size:* ${size}\n`;
-    message += `• *Quantity:* ${quantity}\n`;
-    message += `• *Offer Price:* ₹${product.discountedPrice.toLocaleString('en-IN')} each\n`;
-    message += `• *Total Amount:* ₹${itemTotal.toLocaleString('en-IN')}\n`;
+    message += `• *${isEn ? 'Selected Pack' : 'ಆಯ್ಕೆ ಮಾಡಿದ ಪ್ಯಾಕ್'}:* ${size}\n`;
+    message += `• *${isEn ? 'Quantity' : 'ಪ್ರಮಾಣ'}:* ${quantity}\n`;
+    message += `• *${isEn ? 'Estimated Price' : 'ಅಂದಾಜು ಬೆಲೆ'}:* ₹${product.discountedPrice.toLocaleString('en-IN')} each\n`;
+    message += `• *${isEn ? 'Subtotal' : 'ಒಟ್ಟು ಮೊತ್ತ'}:* ₹${itemTotal.toLocaleString('en-IN')}\n`;
     message += `───────────────────────────────────────\n`;
     if (customerDetails.name?.trim()) {
-      message += `• *Customer Name:* ${customerDetails.name.trim()}\n`;
+      message += `• *${isEn ? 'Customer Name' : 'ಹೆಸರು'}:* ${customerDetails.name.trim()}\n`;
     }
     if (customerDetails.city?.trim()) {
-      message += `• *City:* ${customerDetails.city.trim()}\n`;
+      message += `• *${isEn ? 'Village / City' : 'ಊರು'}:* ${customerDetails.city.trim()}\n`;
     }
-    message += `\nPlease confirm dispatch date, wrist sizing assistance, and payment method. Dhanyavad! 🙏`;
+    message += isEn
+      ? `\nPlease confirm stock availability, dosage guidance, and delivery options. Thank you! 🙏`
+      : `\nದಯವಿಟ್ಟು ಸ್ಟಾಕ್ ಲಭ್ಯತೆ, ಡೋಸೇಜ್ ಸಲಹೆ ಹಾಗೂ ಡೆಲಿವರಿ ಆಯ್ಕೆಗಳನ್ನು ತಿಳಿಸಿ. ಧನ್ಯವಾದಗಳು! 🙏`;
 
     const encoded = encodeURIComponent(message);
-    return `https://wa.me/${STORE_CONTACT.whatsappNumber}?text=${encoded}`;
+    const cleanNumber = STORE_CONTACT.whatsappNumber.replace(/[^0-9]/g, '');
+    return `https://wa.me/${cleanNumber}?text=${encoded}`;
   };
 
   return (
@@ -246,9 +304,12 @@ export function OrderProvider({ children }: { children: ReactNode }) {
         customerDetails,
         updateCustomerDetails,
         toast,
+        showToast,
         hideToast,
         generateWhatsAppOrderUrl,
         generateSingleProductWhatsAppUrl,
+        isWhatsAppConfigured,
+        isHydrated,
       }}
     >
       {children}

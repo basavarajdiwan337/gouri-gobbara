@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import { LanguageProvider } from '@/context/LanguageContext';
 import { OrderProvider } from '@/context/OrderContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -18,21 +19,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Jai Bhavani Bangles | Handcrafted Bangle Designs by Shruti',
+  metadataBase: new URL('https://gourigobbara.com'),
+  title: 'ಗೌರಿ ಗೊಬ್ಬರ (Gouri Gobbara) | 100% Natural Organic Manure • Dharwad',
   description:
-    'Explore exquisite handcrafted bangles designed by Shruti. Featuring vibrant silk thread wrapping, sparkling kundan stones, and festive mirror detailing. Direct WhatsApp ordering & custom wrist sizing.',
+    '100% ನೈಸರ್ಗಿಕ ಸಾವಯವ ಗೊಬ್ಬರ. ಕೃಷಿ ಸಂಶೋಧಕ ಗೌರಿಶಂಕರ ಕರೋಶಿ (ಧಾರವಾಡ) ಅವರ ಆವಿಷ್ಕಾರ. "ಕಡಿಮೆ ನೀರು, ಅಧಿಕ ಇಳುವರಿ" ಮತ್ತು ರೋಗ ನಿರೋಧಕ ಶಕ್ತಿ. Direct WhatsApp Ordering.',
   keywords: [
-    'handmade bangles',
-    'silk thread bangles',
-    'kundan bangles',
-    'Jai Bhavani Bangles',
-    'Shruti bangle designs',
-    'handcrafted bangles',
-    'festive bangles',
-    'WhatsApp bangle order',
+    'ಗೌರಿ ಗೊಬ್ಬರ',
+    'Gouri Gobbara',
+    'Gouri Garden',
+    'organic manure Dharwad',
+    'Gourishankar Karoshi',
+    'natural fertilizer Karnataka',
+    'ಸಾವಯವ ಗೊಬ್ಬರ',
+    'ಕಡಿಮೆ ನೀರು ಅಧಿಕ ಇಳುವರಿ',
+    'terrace garden compost',
+    'bio fertilizer India',
   ],
   icons: {
-    icon: '/images/logo.svg',
+    icon: '/images/gouri-gobbara-logo.png',
+    apple: '/images/gouri-gobbara-logo.png',
   },
 };
 
@@ -43,17 +48,19 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="kn"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-ivory-50 text-ivory-900 font-sans selection:bg-gold-300 selection:text-maroon-950">
-        <OrderProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <OrderDrawer />
-          <Toast />
-        </OrderProvider>
+      <body className="min-h-full flex flex-col bg-soil-50 text-soil-900 font-sans selection:bg-forest-100 selection:text-forest-900">
+        <LanguageProvider>
+          <OrderProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <OrderDrawer />
+            <Toast />
+          </OrderProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -11,7 +11,7 @@ export default function Home() {
       {/* 1. Hero Showcase */}
       <Hero />
 
-      {/* 2. Signature Bangle Collections */}
+      {/* 2. Featured Organic Manure Categories */}
       <CategoriesSection />
 
       {/* 3. Masterpiece Catalog & Interactive Filter Grid */}

@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { BANGLE_SIZE_GUIDE } from '@/data/products';
-import { CloseIcon, RulerIcon } from '@/components/icons';
+import { APPLICATION_GUIDE } from '@/data/products';
+import { CloseIcon, ShieldCheckIcon, SparklesIcon } from '@/components/icons';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface SizeGuideModalProps {
   isOpen: boolean;
@@ -10,6 +11,8 @@ interface SizeGuideModalProps {
 }
 
 export function SizeGuideModal({ isOpen, onClose }: SizeGuideModalProps) {
+  const { language, t } = useLanguage();
+
   // Lock body scroll and handle Escape key
   useEffect(() => {
     if (!isOpen) return;
@@ -34,120 +37,191 @@ export function SizeGuideModal({ isOpen, onClose }: SizeGuideModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="relative bg-ivory-50 border-2 border-gold-400 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl text-ivory-900 overflow-hidden animate-in zoom-in-95 duration-200"
+        className="relative bg-white border border-forest-600/30 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl text-soil-900 overflow-hidden animate-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Pinned Top Header */}
-        <div className="shrink-0 bg-ivory-50 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-ivory-200 flex items-center justify-between gap-3">
+        <div className="shrink-0 bg-forest-950 text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-3 border-b border-forest-800">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-maroon-800 text-gold-300 flex items-center justify-center shadow-sm shrink-0">
-              <RulerIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="w-10 h-10 rounded-xl bg-forest-800 text-forest-200 flex items-center justify-center shadow-xs shrink-0">
+              <SparklesIcon className="w-5 h-5 text-forest-300" />
             </div>
             <div>
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-maroon-900 leading-tight">
-                Indian Bangle Size Chart & Guide
+              <h3 className="text-lg sm:text-xl font-bold leading-tight text-white">
+                {t('guide_modal_title')}
               </h3>
-              <p className="text-[11px] sm:text-xs text-ivory-700">
-                Standard Indian wrist sizing for comfortable handmade bangle fit
+              <p className="text-xs text-forest-300">
+                {t('guide_modal_subtitle')}
               </p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            aria-label="Close size guide"
-            className="p-1.5 sm:p-2 text-ivory-700 hover:text-maroon-900 hover:bg-ivory-200 rounded-full transition-colors shrink-0"
+            aria-label="Close Guide"
+            className="p-2 rounded-xl text-forest-300 hover:text-white hover:bg-forest-800 transition-colors"
           >
             <CloseIcon className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Scrollable Modal Content Body */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-5">
-          {/* Size Chart Table */}
-          <div className="overflow-x-auto rounded-xl border border-gold-300/80 shadow-sm">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse bg-white">
-              <thead>
-                <tr className="bg-maroon-900 text-gold-300">
-                  <th className="p-2.5 sm:p-3 font-semibold">Indian Size</th>
-                  <th className="p-2.5 sm:p-3 font-semibold">Diameter (Inches)</th>
-                  <th className="p-2.5 sm:p-3 font-semibold">Diameter (mm)</th>
-                  <th className="p-2.5 sm:p-3 font-semibold">Circumference</th>
-                  <th className="p-2.5 sm:p-3 font-semibold">Fit Recommendation</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-ivory-200">
-                {BANGLE_SIZE_GUIDE.map((row, idx) => (
-                  <tr
-                    key={row.indianSize}
-                    className={idx % 2 === 0 ? 'bg-white' : 'bg-ivory-50 hover:bg-gold-50/50'}
-                  >
-                    <td className="p-2.5 sm:p-3 font-bold text-maroon-900 whitespace-nowrap">
-                      {row.indianSize}
-                    </td>
-                    <td className="p-2.5 sm:p-3 text-ivory-900 whitespace-nowrap">
-                      {row.diameterInches}
-                    </td>
-                    <td className="p-2.5 sm:p-3 text-ivory-900 whitespace-nowrap">
-                      {row.diameterMm}
-                    </td>
-                    <td className="p-2.5 sm:p-3 text-ivory-900 whitespace-nowrap">
-                      {row.circumferenceInches} ({row.circumferenceMm})
-                    </td>
-                    <td className="p-2.5 sm:p-3 text-emerald-800 font-medium whitespace-nowrap">
-                      {row.handFit}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        {/* Scrollable Content */}
+        <div className="overflow-y-auto p-4 sm:p-6 space-y-6 text-sm">
+          {/* Key Principle Banner */}
+          <div className="p-4 rounded-xl bg-forest-50 border border-forest-200 text-forest-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <strong className="block text-forest-900 font-bold text-sm">
+                {language === 'en' ? 'Less Water, Higher Yield' : 'ಕಡಿಮೆ ನೀರು, ಅಧಿಕ ಇಳುವರಿ (Less Water, Higher Yield)'}
+              </strong>
+              <p className="text-xs text-forest-800 mt-0.5 leading-relaxed">
+                {language === 'en'
+                  ? 'Gouri Gobbara enhances living microbial biomass and soil organic carbon, locking moisture around active root zones for prolonged drought tolerance.'
+                  : 'ಗೌರಿ ಗೊಬ್ಬರವು ಮಣ್ಣಿನ ಸೂಕ್ಷ್ಮಜೀವಿ ಸಾಂದ್ರತೆ ಹಾಗೂ ಸಾವಯವ ಇಂಗಾಲವನ್ನು ವೃದ್ಧಿಸಿ, ತೇವಾಂಶವನ್ನು ಬೇರುಗಳ ಬಳಿ ದೀರ್ಘಕಾಲ ಹಿಡಿದಿಡುತ್ತದೆ.'}
+              </p>
+            </div>
+            <span className="shrink-0 text-xs px-3 py-1 rounded-full bg-forest-700 text-white font-semibold">
+              {language === 'en' ? '100% Organic' : '100% ಸಾವಯವ'}
+            </span>
           </div>
 
-          {/* 2 Step Measurement Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
-            <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-gold-200 shadow-sm">
-              <h4 className="font-serif font-bold text-maroon-900 text-xs sm:text-sm flex items-center gap-2 mb-1.5">
-                <span className="w-5 h-5 rounded-full bg-gold-400 text-maroon-950 font-sans text-xs flex items-center justify-center font-bold shrink-0">
-                  1
-                </span>
-                Measure An Existing Bangle
-              </h4>
-              <p className="text-ivory-700 leading-relaxed text-xs">
-                Take a bangle that fits comfortably. Measure the <strong>inner diameter</strong> in a straight line from inside edge to inside edge with a ruler in inches or millimeters. Match with the table above.
-              </p>
-            </div>
+          {/* Dosage Table */}
+          <div className="border border-soil-200 rounded-xl overflow-hidden shadow-xs">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-soil-100 text-soil-800 font-semibold border-b border-soil-200">
+                  <tr>
+                    <th className="p-3 sm:p-3.5">{t('guide_col_crop')}</th>
+                    <th className="p-3 sm:p-3.5">{t('guide_col_dosage')}</th>
+                    <th className="p-3 sm:p-3.5">{t('guide_col_method')}</th>
+                    <th className="p-3 sm:p-3.5">{t('guide_col_benefit')}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-soil-200">
+                  {APPLICATION_GUIDE.map((row) => {
+                    const cropName = language === 'en' ? (row.cropOrPlantTypeEn || row.cropOrPlantType) : row.cropOrPlantType;
+                    const dosage = language === 'en' ? (row.recommendedDosageEn || row.recommendedDosage) : row.recommendedDosage;
+                    const method = language === 'en' ? (row.applicationMethodEn || row.applicationMethod) : row.applicationMethod;
+                    const timing = language === 'en' ? (row.timingEn || row.timing) : row.timing;
+                    const benefit = language === 'en' ? (row.benefitEn || row.benefit) : row.benefit;
 
-            <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-gold-200 shadow-sm">
-              <h4 className="font-serif font-bold text-maroon-900 text-xs sm:text-sm flex items-center gap-2 mb-1.5">
-                <span className="w-5 h-5 rounded-full bg-gold-400 text-maroon-950 font-sans text-xs flex items-center justify-center font-bold shrink-0">
-                  2
-                </span>
-                Measure Your Hand (Knuckles)
-              </h4>
-              <p className="text-ivory-700 leading-relaxed text-xs">
-                Bring your thumb and little finger together as if sliding on a bangle. Wrap a strip of paper around the <strong>widest part of your hand</strong> (across knuckles). Mark and measure with a ruler to find your circumference.
-              </p>
+                    return (
+                      <tr key={row.cropOrPlantType} className="hover:bg-forest-50/50 transition-colors">
+                        <td className="p-3 sm:p-3.5 font-bold text-forest-950">
+                          {cropName}
+                        </td>
+                        <td className="p-3 sm:p-3.5 text-forest-800 font-semibold">
+                          {dosage}
+                        </td>
+                        <td className="p-3 sm:p-3.5 text-soil-700">
+                          <div>{method}</div>
+                          <span className="inline-block mt-1 text-[11px] text-soil-500 font-medium">
+                            {language === 'en' ? 'Timing:' : 'ಸಮಯ:'} {timing}
+                          </span>
+                        </td>
+                        <td className="p-3 sm:p-3.5 text-soil-700">
+                          {benefit}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
+          </div>
+
+          {/* Urban Garden Potting Formula */}
+          <div className="p-4 rounded-xl bg-soil-50 border border-soil-200 space-y-1.5">
+            <h4 className="font-bold text-soil-900 text-xs sm:text-sm">
+              🪴 {t('guide_pot_formula_title')}
+            </h4>
+            <p className="text-xs text-soil-600 leading-relaxed">
+              {t('guide_pot_formula_desc')}
+            </p>
+          </div>
+
+          {/* Urban Garden 6 Benefits Highlight Table */}
+          <div className="space-y-3">
+            <h4 className="font-bold text-forest-900 text-sm flex items-center gap-2">
+              <ShieldCheckIcon className="w-4 h-4 text-forest-600" />
+              <span>{t('guide_benefits_title')}</span>
+            </h4>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+              <div className="p-2.5 rounded-lg bg-soil-50 border border-soil-200">
+                <strong className="text-forest-800 block font-bold">
+                  {language === 'en' ? '1. Growth' : '1. ಬೆಳವಣಿಗೆ (Growth)'}
+                </strong>
+                <span className="text-soil-600">
+                  {language === 'en' ? 'Vigorous vegetative growth and branch spread' : 'ಸ್ಥಿರ ಸಮೃದ್ಧ ಚಿಗುರು ಹಾಗೂ ಕಾಂಡದ ವಿಸ್ತರಣೆ'}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-soil-50 border border-soil-200">
+                <strong className="text-forest-800 block font-bold">
+                  {language === 'en' ? '2. Strength' : '2. ಬಲ (Strength)'}
+                </strong>
+                <span className="text-soil-600">
+                  {language === 'en' ? 'Thick stems and deep root anchorage' : 'ದಪ್ಪನೆಯ ಕಾಂಡ ಮತ್ತು ಗಟ್ಟಿಯಾದ ಬೇರುಗಳು'}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-soil-50 border border-soil-200">
+                <strong className="text-forest-800 block font-bold">
+                  {language === 'en' ? '3. Health' : '3. ಆರೋಗ್ಯ (Health)'}
+                </strong>
+                <span className="text-soil-600">
+                  {language === 'en' ? 'Bio-resistance against root fungal wilt' : 'ಕೀಟ ಹಾಗೂ ಮಣ್ಣಿನ ಶಿಲೀಂಧ್ರ ರೋಗಗಳ ವಿರುದ್ಧ ಪ್ರತಿರೋಧ'}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-soil-50 border border-soil-200">
+                <strong className="text-forest-800 block font-bold">
+                  {language === 'en' ? '4. Greenery' : '4. ಹಸಿರು (Green)'}
+                </strong>
+                <span className="text-soil-600">
+                  {language === 'en' ? 'Enhanced chlorophyll for vibrant dark green leaves' : 'ಕ್ಲೋರೊಫಿಲ್ ವೃದ್ಧಿಸಿ ಎಲೆಗಳಲ್ಲಿ ಗಾಢ ಹಸಿರು ಬಣ್ಣ'}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-soil-50 border border-soil-200">
+                <strong className="text-forest-800 block font-bold">
+                  {language === 'en' ? '5. Radiance' : '5. ಹೊಳಪು (Shine)'}
+                </strong>
+                <span className="text-soil-600">
+                  {language === 'en' ? 'Natural sheen and texture on foliage and petals' : 'ಎಲೆಗಳು ಮತ್ತು ಹೂವುಗಳಿಗೆ ನೈಸರ್ಗಿಕ ಕಾಂತಿ'}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-soil-50 border border-soil-200">
+                <strong className="text-forest-800 block font-bold">
+                  {language === 'en' ? '6. Freshness' : '6. ತಾಜಾತನ (Fresh)'}
+                </strong>
+                <span className="text-soil-600">
+                  {language === 'en' ? 'Keeps plants hydrated longer between waterings' : 'ನೀರಾವರಿ ನಡುವೆ ಗಿಡಗಳನ್ನು ದೀರ್ಘಕಾಲ ತಾಜಾವಾಗಿಡುವುದು'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Storage note */}
+          <div className="p-3.5 rounded-xl bg-soil-100 text-soil-700 text-xs flex items-center justify-between">
+            <span>
+              <strong>{language === 'en' ? 'Storage:' : 'ಸಂಗ್ರಹಣೆ:'}</strong>{' '}
+              {language === 'en' ? 'Store in a dry, ventilated, shaded area.' : 'ನೆರಳಿನಲ್ಲಿ, ಒಣ ಹಾಗೂ ಗಾಳಿಯಾಡುವ ಜಾಗದಲ್ಲಿ ಇರಿಸಿ.'}
+            </span>
+            <span className="text-soil-500 font-semibold">
+              {language === 'en' ? 'Shelf Life: 1 Year' : 'ಶೆಲ್ಫ್ ಲೈಫ್: 1 ವರ್ಷ'}
+            </span>
           </div>
         </div>
 
-        {/* Pinned Bottom Footer */}
-        <div className="shrink-0 px-4 sm:px-6 py-3 border-t border-ivory-200 bg-ivory-100/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <p className="flex items-center gap-1.5 text-maroon-800 font-medium text-center sm:text-left">
-            💡 <span>Tip: Most Indian women comfortably wear <strong>Size 2.4</strong> or <strong>2.6</strong>.</span>
-          </p>
-
+        {/* Modal Bottom Footer */}
+        <div className="p-4 bg-soil-50 border-t border-soil-200 flex items-center justify-end">
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2 rounded-xl bg-maroon-800 text-gold-200 hover:bg-maroon-900 font-semibold text-xs sm:text-sm transition-colors shadow-sm"
+            className="px-5 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-semibold text-xs transition-colors shadow-xs"
           >
-            Got It, Close
+            {t('guide_close')}
           </button>
         </div>
       </div>

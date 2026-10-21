@@ -1,480 +1,436 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types';
 import { useOrder } from '@/context/OrderContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { getLocalizedProduct } from '@/data/products';
 import {
   BagIcon,
   WhatsAppIcon,
-  InstagramIcon,
   StarIcon,
-  RulerIcon,
   ShieldCheckIcon,
-  TruckIcon,
   SparklesIcon,
   PlusIcon,
   MinusIcon,
   ArrowLeftIcon,
-  AwardIcon,
+  CheckIcon,
 } from '@/components/icons';
-import { STORE_CONTACT } from '@/data/products';
 import { ProductCard } from '@/components/ProductCard';
 import { SizeGuideModal } from '@/components/SizeGuideModal';
+import { ProductImage } from '@/components/ProductImage';
 
 interface ProductDetailClientProps {
   product: Product;
   relatedProducts: Product[];
 }
 
-export function ProductDetailClient({ product, relatedProducts }: ProductDetailClientProps) {
-  const { addToOrder, generateSingleProductWhatsAppUrl } = useOrder();
+export function ProductDetailClient({ product: rawProduct, relatedProducts }: ProductDetailClientProps) {
+  const { addToOrder, generateSingleProductWhatsAppUrl, isWhatsAppConfigured } = useOrder();
+  const { language, t } = useLanguage();
+  const product = getLocalizedProduct(rawProduct, language);
+
   const [selectedImage, setSelectedImage] = useState<string>(product.image);
-  const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || '2.4');
+  const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || 'Standard Pack');
   const [quantity, setQuantity] = useState<number>(1);
-  const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'specifications' | 'artisan' | 'care'>('specifications');
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<'specifications' | 'usage' | 'research'>('specifications');
   const [isAdded, setIsAdded] = useState(false);
 
   const handleAddToOrder = () => {
-    addToOrder(product, selectedSize, quantity);
+    addToOrder(rawProduct, selectedSize, quantity);
     setIsAdded(true);
     setTimeout(() => setIsAdded(false), 2500);
   };
 
   const handleDirectWhatsApp = () => {
-    const url = generateSingleProductWhatsAppUrl(product, selectedSize, quantity);
+    if (!isWhatsAppConfigured) {
+      alert(
+        language === 'en'
+          ? 'Gouri Gobbara WhatsApp ordering is being set up. Please contact our phone number directly.'
+          : 'ಗೌರಿ ಗೊಬ್ಬರ (Gouri Gobbara) WhatsApp ordering is being set up. Please contact our phone number directly.'
+      );
+      return;
+    }
+    const url = generateSingleProductWhatsAppUrl(rawProduct, selectedSize, quantity, language);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const allImages = Array.from(new Set([product.image, ...product.galleryImages]));
+  const allImages = Array.from(new Set([product.image, ...(product.galleryImages || [])]));
 
   return (
     <>
-      <div className="bg-ivory-50 text-ivory-900 min-h-screen py-8 sm:py-12">
+      <div className="bg-soil-50 text-soil-900 min-h-screen py-8 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Breadcrumb Navigation */}
-          <nav className="flex items-center gap-2 text-xs text-ivory-800">
-            <Link href="/" className="hover:text-maroon-800 transition-colors flex items-center gap-1">
+          <nav className="flex items-center gap-2 text-xs text-soil-500">
+            <Link href="/" className="hover:text-forest-800 transition-colors flex items-center gap-1">
               <ArrowLeftIcon className="w-3.5 h-3.5" />
-              <span>Catalog Home</span>
+              <span>{t('nav_home')}</span>
             </Link>
             <span>/</span>
-            <Link href="/#catalog" className="hover:text-maroon-800 transition-colors">
+            <Link href="/#catalog" className="hover:text-forest-800 transition-colors">
               {product.categoryName}
             </Link>
             <span>/</span>
-            <span className="font-semibold text-maroon-900 truncate max-w-xs">{product.name}</span>
+            <span className="text-soil-800 font-semibold truncate max-w-xs">{product.name}</span>
           </nav>
 
           {/* Main Product Showcase Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Column: Image Gallery (5 cols) */}
-            <div className="lg:col-span-5 space-y-4">
-              {/* Main Showcase Image Container */}
-              <div className="relative aspect-square w-full rounded-3xl bg-white border-2 border-gold-300 shadow-lg overflow-hidden group">
-                <Image
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 bg-white rounded-3xl border border-soil-200 p-6 sm:p-8 lg:p-10 shadow-sm">
+            {/* Left Column: Image Gallery */}
+            <div className="lg:col-span-6 space-y-4">
+              {/* Primary Showcase Image */}
+              <div className="relative aspect-[4/3] w-full rounded-2xl bg-soil-100 border border-soil-200 overflow-hidden flex items-center justify-center shadow-inner">
+                <ProductImage
                   src={selectedImage}
                   alt={product.name}
+                  productName={product.name}
+                  subtitle={product.subtitle}
+                  categoryName={product.categoryName}
+                  packSize={selectedSize}
+                  code={product.code}
                   fill
                   priority
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 1024px) 100vw, 500px"
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-
-                {/* Badges Overlay */}
-                <div className="absolute top-4 left-4 flex flex-col gap-2">
-                  <span className="px-3 py-1 rounded-full bg-maroon-800 text-gold-300 font-bold text-xs tracking-wide shadow-md border border-gold-400/40">
-                    {product.discountPercent}% OFF
-                  </span>
-                  {product.isBestSeller && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-800 text-emerald-100 font-semibold text-xs shadow-md">
-                      Best Seller
-                    </span>
-                  )}
-                </div>
-
-                <div className="absolute top-4 right-4 font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-white text-maroon-950 border border-gold-300 shadow-sm">
-                  {product.code}
-                </div>
+                {product.discountPercent > 0 && (
+                  <div className="absolute top-4 left-4 bg-forest-800 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-xs z-20">
+                    {product.discountPercent}% {language === 'en' ? 'OFF' : 'ರಿಯಾಯಿತಿ'}
+                  </div>
+                )}
               </div>
 
               {/* Thumbnail Selector */}
               {allImages.length > 1 && (
-                <div className="flex items-center gap-3 overflow-x-auto pb-2">
+                <div className="flex gap-3 overflow-x-auto pb-2">
                   {allImages.map((img, idx) => (
                     <button
                       key={idx}
+                      type="button"
                       onClick={() => setSelectedImage(img)}
-                      className={`relative w-20 h-20 rounded-xl bg-white p-1 border-2 overflow-hidden transition-all shrink-0 ${
+                      className={`relative w-20 h-16 rounded-xl bg-soil-100 border-2 overflow-hidden shrink-0 transition-all flex items-center justify-center ${
                         selectedImage === img
-                          ? 'border-maroon-800 shadow-md scale-105'
-                          : 'border-gold-200 hover:border-gold-400 opacity-70 hover:opacity-100'
+                          ? 'border-forest-700 ring-2 ring-forest-500/20 shadow-xs'
+                          : 'border-soil-200 hover:border-soil-400 opacity-80 hover:opacity-100'
                       }`}
                     >
-                      <Image
+                      <ProductImage
                         src={img}
-                        alt={`${product.name} view ${idx + 1}`}
+                        alt={`${product.name} thumbnail ${idx + 1}`}
+                        productName={product.name}
+                        code={product.code}
+                        isThumbnail={true}
                         fill
                         className="object-cover"
-                        sizes="80px"
                       />
                     </button>
                   ))}
                 </div>
               )}
-
-              {/* Authenticity Guarantee Callout */}
-              <div className="p-4 rounded-2xl bg-white border border-gold-200 shadow-sm space-y-2 text-xs">
-                <div className="flex items-center gap-2 text-emerald-800 font-bold">
-                  <ShieldCheckIcon className="w-4 h-4 text-emerald-700" />
-                  <span>Jai Bhavani Handmade Promise</span>
-                </div>
-                <p className="text-ivory-800 leading-relaxed">
-                  Individually designed and handmade by Shruti. Gentle on the skin and crafted with premium silk threads, kundan stones, and mirrors.
-                </p>
-              </div>
             </div>
 
-            {/* Right Column: Pricing, Sizing, Ordering Actions (7 cols) */}
-            <div className="lg:col-span-7 space-y-6">
-              {/* Category & Ratings */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+            {/* Right Column: Product Details & Actions */}
+            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                {/* Category & Code Pill */}
+                <div className="flex items-center justify-between text-xs font-semibold">
+                  <span className="text-forest-700 bg-forest-50 px-3 py-1 rounded-full border border-forest-200">
                     {product.categoryName}
                   </span>
-                  <div className="flex items-center gap-1.5 text-gold-600 text-xs font-bold bg-gold-50 px-2.5 py-1 rounded-full border border-gold-200">
-                    <StarIcon className="w-4 h-4 text-gold-500 fill-current" />
-                    <span>{product.rating}</span>
-                    <span className="text-ivory-700">({product.reviewCount} Reviews)</span>
-                  </div>
+                  <span className="text-soil-500 font-mono">
+                    {language === 'en' ? 'Code:' : 'ಕೋಡ್:'} {product.code}
+                  </span>
                 </div>
 
-                <h1 className="font-serif text-2xl sm:text-4xl font-bold text-maroon-950 leading-tight">
+                {/* Product Name */}
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-soil-950 leading-tight">
                   {product.name}
                 </h1>
-                <p className="text-sm sm:text-base text-ivory-800 leading-relaxed">
+
+                {/* Subtitle */}
+                <p className="text-sm text-soil-600 leading-relaxed font-normal">
                   {product.subtitle}
                 </p>
-              </div>
 
-              {/* Price Banner */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gold-300 shadow-sm space-y-2">
-                <div className="flex items-baseline gap-3">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-maroon-900">
-                    ₹{product.discountedPrice.toLocaleString('en-IN')}
-                  </span>
-                  <span className="text-base sm:text-lg text-ivory-700 line-through">
-                    ₹{product.originalPrice.toLocaleString('en-IN')}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">
-                    Save ₹{(product.originalPrice - product.discountedPrice).toLocaleString('en-IN')} ({product.discountPercent}% OFF)
-                  </span>
-                </div>
-                <p className="text-xs text-ivory-700">
-                  Price inclusive of all taxes. Insured Pan-India express delivery included for festive orders.
-                </p>
-              </div>
-
-              {/* Size Selector with Guide Button */}
-              <div className="space-y-3 p-4 sm:p-5 rounded-2xl bg-white border border-gold-200/90 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-maroon-950 block">
-                      Select Bangle Wrist Size:
-                    </label>
-                    <span className="text-xs text-ivory-800">
-                      Chosen: <strong className="text-maroon-900">{selectedSize} (Standard Indian)</strong>
+                {/* Rating & Origin */}
+                <div className="flex items-center gap-3 text-xs text-soil-600 pt-1">
+                  <div className="flex items-center gap-1 text-earth-500">
+                    <StarIcon className="w-4 h-4 fill-earth-500 text-earth-500" />
+                    <span className="font-bold text-soil-900">{product.rating}</span>
+                    <span className="text-soil-400">
+                      ({product.reviewCount} {language === 'en' ? 'grower reviews' : 'ರೈತರ ಅನುಭವ'})
                     </span>
                   </div>
-
-                  <button
-                    onClick={() => setIsSizeGuideOpen(true)}
-                    className="text-xs font-semibold text-maroon-800 hover:text-maroon-950 underline underline-offset-2 flex items-center gap-1 transition-colors"
-                  >
-                    <RulerIcon className="w-3.5 h-3.5 text-gold-600" />
-                    <span>View Size Chart</span>
-                  </button>
+                  <span>•</span>
+                  <span>{language === 'en' ? 'Origin: Dharwad, Karnataka' : 'ಮೂಲ: ಧಾರವಾಡ, ಕರ್ನಾಟಕ'}</span>
                 </div>
 
-                {/* Size Radio Pills */}
-                <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
-                  {product.sizes.map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => setSelectedSize(size)}
-                      className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold font-mono transition-all text-center flex flex-col items-center justify-center border ${
-                        selectedSize === size
-                          ? 'bg-maroon-900 text-gold-300 border-gold-400 shadow-md scale-102 ring-2 ring-gold-400/40'
-                          : 'bg-ivory-100 text-ivory-900 border-ivory-200 hover:border-gold-400 hover:bg-gold-50/50'
-                      }`}
-                    >
-                      <span>{size}</span>
-                      <span className="text-[10px] font-normal opacity-80 mt-0.5">Indian</span>
-                    </button>
-                  ))}
+                {/* Pricing Box */}
+                <div className="p-4 rounded-2xl bg-forest-50/70 border border-forest-200/80 flex items-baseline justify-between">
+                  <div>
+                    <span className="text-xs text-soil-500 block">
+                      {t('product_estimated_price')}:
+                    </span>
+                    <div className="flex items-baseline gap-2.5 mt-0.5">
+                      <span className="text-2xl sm:text-3xl font-black text-forest-900">
+                        ₹{product.discountedPrice.toLocaleString('en-IN')}
+                      </span>
+                      {product.originalPrice > product.discountedPrice && (
+                        <span className="text-sm text-soil-400 line-through">
+                          ₹{product.originalPrice.toLocaleString('en-IN')}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {product.discountPercent > 0 && (
+                    <span className="text-xs font-bold text-forest-800 bg-white px-3 py-1 rounded-full border border-forest-300 shadow-2xs">
+                      {language === 'en' ? 'Save' : 'ಉಳಿತಾಯ'} ₹{(product.originalPrice - product.discountedPrice).toLocaleString('en-IN')}
+                    </span>
+                  )}
+                </div>
+
+                {/* Packaging Size / Variant Selection */}
+                {product.sizes && product.sizes.length > 0 && (
+                  <div className="space-y-2 pt-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-soil-900">
+                        {language === 'en' ? 'Packaging Size:' : 'ಪ್ಯಾಕಿಂಗ್ ಗಾತ್ರ:'}
+                      </span>
+                      <button
+                        onClick={() => setIsGuideOpen(true)}
+                        className="text-forest-700 hover:text-forest-900 underline font-semibold flex items-center gap-1"
+                      >
+                        <SparklesIcon className="w-3.5 h-3.5" />
+                        <span>{t('nav_dosage_guide')}</span>
+                      </button>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {product.sizes.map((sz) => {
+                        const isSelected = selectedSize === sz;
+                        return (
+                          <button
+                            key={sz}
+                            type="button"
+                            onClick={() => setSelectedSize(sz)}
+                            className={`px-4 py-2 text-xs font-bold rounded-xl border transition-all ${
+                              isSelected
+                                ? 'bg-forest-800 text-white border-forest-800 shadow-xs'
+                                : 'bg-soil-50 text-soil-800 border-soil-300 hover:border-forest-500'
+                            }`}
+                          >
+                            {sz}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Quantity Selector */}
+                <div className="space-y-2 pt-1">
+                  <label className="block text-xs font-bold text-soil-900">
+                    {t('product_quantity')}:
+                  </label>
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center border border-soil-300 rounded-xl bg-white overflow-hidden shadow-2xs">
+                      <button
+                        type="button"
+                        onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                        className="px-3 py-2 text-soil-600 hover:bg-soil-100 transition-colors"
+                        aria-label="Decrease quantity"
+                      >
+                        <MinusIcon className="w-4 h-4" />
+                      </button>
+                      <span className="px-4 text-sm font-bold text-soil-900 min-w-8 text-center">
+                        {quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setQuantity(quantity + 1)}
+                        className="px-3 py-2 text-soil-600 hover:bg-soil-100 transition-colors"
+                        aria-label="Increase quantity"
+                      >
+                        <PlusIcon className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <span className="text-xs text-soil-500">
+                      ({language === 'en' ? 'Estimated Total:' : 'ಒಟ್ಟು ಅಂದಾಜು:'} ₹{(product.discountedPrice * quantity).toLocaleString('en-IN')})
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              {/* Quantity Selector */}
-              <div className="flex items-center gap-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-ivory-900">
-                  Quantity:
-                </span>
-                <div className="flex items-center border border-gold-300 rounded-xl bg-white overflow-hidden shadow-sm">
-                  <button
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    aria-label="Decrease quantity"
-                    className="p-2.5 hover:bg-gold-100 text-maroon-900 transition-colors"
-                  >
-                    <MinusIcon className="w-4 h-4" />
-                  </button>
-                  <span className="px-4 text-sm font-bold text-maroon-950 font-mono">
-                    {quantity}
-                  </span>
-                  <button
-                    onClick={() => setQuantity(quantity + 1)}
-                    aria-label="Increase quantity"
-                    className="p-2.5 hover:bg-gold-100 text-maroon-900 transition-colors"
-                  >
-                    <PlusIcon className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <span className="text-xs text-ivory-700">
-                  Total: <strong className="text-maroon-950">₹{(product.discountedPrice * quantity).toLocaleString('en-IN')}</strong>
-                </span>
-              </div>
-
-              {/* Primary Dual Actions: Add to Order & Direct WhatsApp */}
-              <div className="space-y-3 pt-2">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {/* Add to Order Button */}
+              {/* Order Actions */}
+              <div className="pt-4 border-t border-soil-200 space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     onClick={handleAddToOrder}
-                    className={`w-full py-4 px-6 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all shadow-md hover:shadow-lg ${
+                    className={`py-3 px-5 rounded-xl font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 ${
                       isAdded
-                        ? 'bg-emerald-700 text-white'
-                        : 'bg-gold-400 hover:bg-gold-300 active:bg-gold-500 text-maroon-950'
+                        ? 'bg-forest-600 text-white'
+                        : 'bg-forest-700 hover:bg-forest-800 text-white'
                     }`}
                   >
-                    <BagIcon className="w-5 h-5" />
-                    <span>{isAdded ? 'Added to Bag! ✓' : 'Add to Order List'}</span>
+                    {isAdded ? (
+                      <>
+                        <CheckIcon className="w-4 h-4" />
+                        <span>{t('product_added')}</span>
+                      </>
+                    ) : (
+                      <>
+                        <BagIcon className="w-4 h-4" />
+                        <span>{t('product_add_to_order')}</span>
+                      </>
+                    )}
                   </button>
 
-                  {/* Direct WhatsApp Order Button */}
                   <button
                     onClick={handleDirectWhatsApp}
-                    className="w-full py-4 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all shadow-md hover:shadow-lg"
+                    className="py-3 px-5 rounded-xl bg-forest-50 hover:bg-forest-100 border border-forest-300 text-forest-900 font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-2xs"
                   >
-                    <WhatsAppIcon className="w-5 h-5 text-emerald-300" />
-                    <span>Order on WhatsApp Now</span>
+                    <WhatsAppIcon className="w-4 h-4 text-forest-700" />
+                    <span>{t('product_enquire_whatsapp')}</span>
                   </button>
                 </div>
 
-                <p className="text-center text-xs text-ivory-800">
-                  💬 Prefer multiple items? Click <strong>Add to Order List</strong> to build your inquiry bag, or use <strong>Order on WhatsApp</strong> for instant direct purchase of this bangle.
-                </p>
-              </div>
-
-              {/* Guarantees Grid */}
-              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-ivory-200 text-center text-xs text-ivory-900">
-                <div className="p-3 rounded-xl bg-white border border-gold-200">
-                  <TruckIcon className="w-5 h-5 text-gold-600 mx-auto mb-1" />
-                  <strong className="block text-[11px]">Insured Courier</strong>
-                  <span className="text-[10px] text-ivory-700">3-5 Days India-wide</span>
-                </div>
-                <div className="p-3 rounded-xl bg-white border border-gold-200">
-                  <RulerIcon className="w-5 h-5 text-gold-600 mx-auto mb-1" />
-                  <strong className="block text-[11px]">Free Size Exchange</strong>
-                  <span className="text-[10px] text-ivory-700">Fit guaranteed</span>
-                </div>
-                <div className="p-3 rounded-xl bg-white border border-gold-200">
-                  <AwardIcon className="w-5 h-5 text-gold-600 mx-auto mb-1" />
-                  <strong className="block text-[11px]">100% Handmade</strong>
-                  <span className="text-[10px] text-ivory-700">Designed by Shruti</span>
+                <div className="p-3 rounded-xl bg-soil-100 text-soil-600 text-[11px] leading-relaxed flex items-center gap-2">
+                  <ShieldCheckIcon className="w-4 h-4 text-forest-700 shrink-0" />
+                  <span>
+                    {language === 'en'
+                      ? 'No online payments on website. Availability, truck load rates, and delivery are arranged directly via WhatsApp.'
+                      : 'ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಪಾವತಿ ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ. ಆರ್ಡರ್, ಸಾಗಾಣಿಕೆ ಮತ್ತು ಲಭ್ಯತೆಯನ್ನು WhatsApp ಮೂಲಕ ನೇರವಾಗಿ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ.'}
+                  </span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Detailed Tabs: Specifications, Artisan Story, Care Guide */}
-          <div className="bg-white rounded-3xl border border-gold-300 p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center gap-4 border-b border-ivory-200 pb-4 overflow-x-auto">
+          {/* Detailed Product Specifications and Research Tabs */}
+          <div className="bg-white rounded-3xl border border-soil-200 p-6 sm:p-8 lg:p-10 shadow-sm space-y-6">
+            {/* Tab Navigation */}
+            <div className="flex border-b border-soil-200 gap-4 sm:gap-8 overflow-x-auto">
               <button
                 onClick={() => setActiveTab('specifications')}
-                className={`text-sm sm:text-base font-serif font-bold pb-2 relative transition-colors whitespace-nowrap ${
+                className={`pb-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === 'specifications'
-                    ? 'text-maroon-950 after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2.5px] after:bg-gold-500'
-                    : 'text-ivory-700 hover:text-maroon-900'
+                    ? 'border-forest-700 text-forest-900'
+                    : 'border-transparent text-soil-500 hover:text-soil-800'
                 }`}
               >
-                Bangle Details
+                {t('product_tab_specs')}
               </button>
-
               <button
-                onClick={() => setActiveTab('artisan')}
-                className={`text-sm sm:text-base font-serif font-bold pb-2 relative transition-colors whitespace-nowrap ${
-                  activeTab === 'artisan'
-                    ? 'text-maroon-950 after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2.5px] after:bg-gold-500'
-                    : 'text-ivory-700 hover:text-maroon-900'
+                onClick={() => setActiveTab('usage')}
+                className={`pb-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${
+                  activeTab === 'usage'
+                    ? 'border-forest-700 text-forest-900'
+                    : 'border-transparent text-soil-500 hover:text-soil-800'
                 }`}
               >
-                Handmade Design Story
+                {t('product_tab_dosage')}
               </button>
-
               <button
-                onClick={() => setActiveTab('care')}
-                className={`text-sm sm:text-base font-serif font-bold pb-2 relative transition-colors whitespace-nowrap ${
-                  activeTab === 'care'
-                    ? 'text-maroon-950 after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2.5px] after:bg-gold-500'
-                    : 'text-ivory-700 hover:text-maroon-900'
+                onClick={() => setActiveTab('research')}
+                className={`pb-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${
+                  activeTab === 'research'
+                    ? 'border-forest-700 text-forest-900'
+                    : 'border-transparent text-soil-500 hover:text-soil-800'
                 }`}
               >
-                Care & Maintenance
+                {t('product_tab_research')}
               </button>
             </div>
 
-            {/* Tab 1: Specifications */}
+            {/* Tab Contents */}
             {activeTab === 'specifications' && (
-              <div className="space-y-4 animate-in fade-in duration-200">
-                <p className="text-sm text-ivory-800 leading-relaxed">
-                  {product.description}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm pt-2">
-                  <div className="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex justify-between">
-                    <span className="text-ivory-700 font-medium">Product Code:</span>
-                    <span className="font-mono font-bold text-maroon-900">{product.code}</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex justify-between">
-                    <span className="text-ivory-700 font-medium">Base Metal:</span>
-                    <span className="font-bold text-maroon-900">{product.specifications.baseMetal}</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex justify-between">
-                    <span className="text-ivory-700 font-medium">Plating / Finish:</span>
-                    <span className="font-bold text-maroon-900">{product.specifications.plating}</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex justify-between">
-                    <span className="text-ivory-700 font-medium">Weight:</span>
-                    <span className="font-bold text-maroon-900">~{product.specifications.weightGrams} grams</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex justify-between">
-                    <span className="text-ivory-700 font-medium">Stone Setting:</span>
-                    <span className="font-bold text-maroon-900">{product.specifications.stoneType}</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex justify-between">
-                    <span className="text-ivory-700 font-medium">Closure Mechanism:</span>
-                    <span className="font-bold text-maroon-900">{product.specifications.closureType}</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex justify-between">
-                    <span className="text-ivory-700 font-medium">Package Contents:</span>
-                    <span className="font-bold text-maroon-900">{product.specifications.packageContents}</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-ivory-50 border border-ivory-200 flex justify-between">
-                    <span className="text-ivory-700 font-medium">Designed & Made By:</span>
-                    <span className="font-bold text-maroon-900">{product.specifications.artisanLocation}</span>
-                  </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div className="p-3.5 rounded-xl bg-soil-50 border border-soil-200">
+                  <span className="text-soil-500 text-xs block">{t('product_packaging')}</span>
+                  <span className="font-bold text-soil-900 mt-0.5 block">{product.specifications.packaging}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-soil-50 border border-soil-200">
+                  <span className="text-soil-500 text-xs block">{t('product_form')}</span>
+                  <span className="font-bold text-soil-900 mt-0.5 block">{product.specifications.form}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-soil-50 border border-soil-200">
+                  <span className="text-soil-500 text-xs block">{t('product_crops')}</span>
+                  <span className="font-bold text-soil-900 mt-0.5 block">{product.specifications.suitableCrops}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-soil-50 border border-soil-200">
+                  <span className="text-soil-500 text-xs block">{t('product_dosage')}</span>
+                  <span className="font-bold text-soil-900 mt-0.5 block">{product.specifications.applicationDosage}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-soil-50 border border-soil-200">
+                  <span className="text-soil-500 text-xs block">{t('product_shelf_life')}</span>
+                  <span className="font-bold text-soil-900 mt-0.5 block">{product.specifications.shelfLife}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-soil-50 border border-soil-200">
+                  <span className="text-soil-500 text-xs block">{t('product_origin')}</span>
+                  <span className="font-bold text-soil-900 mt-0.5 block">{product.specifications.origin}</span>
+                </div>
+                <div className="md:col-span-2 p-3.5 rounded-xl bg-soil-50 border border-soil-200">
+                  <span className="text-soil-500 text-xs block">{t('product_composition')}</span>
+                  <span className="font-bold text-soil-900 mt-0.5 block">{product.specifications.composition}</span>
                 </div>
               </div>
             )}
 
-            {/* Tab 2: Artisan Story */}
-            {activeTab === 'artisan' && (
-              <div className="space-y-4 animate-in fade-in duration-200">
-                <div className="p-4 rounded-2xl bg-gold-50/50 border border-gold-300">
-                  <h4 className="font-serif font-bold text-base text-maroon-900 mb-2 flex items-center gap-2">
-                    <SparklesIcon className="w-4 h-4 text-gold-600" />
-                    <span>Handmade by Shruti: {product.name}</span>
+            {activeTab === 'usage' && (
+              <div className="space-y-4 text-sm leading-relaxed text-soil-700">
+                <div className="p-4 rounded-2xl bg-forest-50 border border-forest-200">
+                  <h4 className="font-bold text-forest-900 text-sm mb-1">
+                    {language === 'en' ? 'Recommended Application Instructions:' : 'ಶಿಫಾರಸು ಮಾಡಿದ ಬಳಕೆ ವಿಧಾನ:'}
                   </h4>
-                  <p className="text-sm text-ivory-800 leading-relaxed">
-                    {product.artisanStory}
+                  <p className="text-xs sm:text-sm text-soil-700 leading-relaxed">
+                    {product.usageInstructions ||
+                      (language === 'en'
+                        ? 'Broadcast evenly across topsoil during field preparation or ring-apply around orchard tree drip lines before light watering.'
+                        : 'ಬಿತ್ತನೆ ಅಥವಾ ನಾಟಿ ಪೂರ್ವದಲ್ಲಿ ಭೂಮಿ ಹಸನ ಮಾಡುವಾಗ ಮಣ್ಣಿನಲ್ಲಿ ಸಮನಾಗಿ ಬೆರೆಸಿ. ಹಣ್ಣಿನ ಮರಗಳು ಅಥವಾ ತೋಟಗಾರಿಕಾ ಬೆಳೆಗಳಿಗೆ ಬುಡದ ಸುತ್ತಲೂ ಉಂಗುರಾಕಾರದಲ್ಲಿ ನೀಡಿ ಮಣ್ಣು ಮುಚ್ಚುವುದು.')}
                   </p>
                 </div>
 
-                <div className="text-xs sm:text-sm text-ivory-800 leading-relaxed space-y-2">
-                  <p>
-                    Every bangle is individually designed and handcrafted by Shruti. We focus on neat hand finishing, secure stone placement, and comfortable sizing tailored for your festive moments and celebrations.
+                <div className="p-4 rounded-2xl bg-soil-50 border border-soil-200">
+                  <h4 className="font-bold text-soil-900 text-sm mb-1">
+                    {language === 'en' ? 'Moisture Management & Water Savings:' : 'ನೀರಿನ ನಿರ್ವಹಣೆ & ಸಂರಕ್ಷಣೆ:'}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-soil-600 leading-relaxed">
+                    {language === 'en'
+                      ? 'Gouri Gobbara significantly enhances the organic sponge structure of soil. Water gently after application. Plants stay vibrant even under reduced irrigation schedules.'
+                      : 'ಗೌರಿ ಗೊಬ್ಬರವು ಮಣ್ಣಿನ ಜಲಧಾರಣಾ ಶಕ್ತಿಯನ್ನು ವೃದ್ಧಿಸುತ್ತದೆ. ಗೊಬ್ಬರ ನೀಡಿದ ನಂತರ ಹಗುರವಾಗಿ ನೀರು ಹಾಯಿಸಿ ತೇವಾಂಶ ಉಳಿಸಿಕೊಳ್ಳಿ. ಸಾಂಪ್ರದಾಯಿಕ ಪದ್ಧತಿಗಿಂತ ಕಡಿಮೆ ನೀರಿನಲ್ಲೂ ಬೆಳೆ ಸಮೃದ್ಧವಾಗಿ ಬೆಳೆಯುತ್ತದೆ.'}
                   </p>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-gradient-to-r from-purple-50 via-pink-50 to-rose-50 border border-pink-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center shrink-0">
-                      <InstagramIcon className="w-4 h-4 text-pink-600" />
-                    </div>
-                    <div>
-                      <span className="font-bold text-xs sm:text-sm text-maroon-950 block">
-                        Watch Making Reels on Instagram
-                      </span>
-                      <span className="text-[11px] text-ivory-700 block">
-                        See Shruti wrapping silk threads and hand-setting stones
-                      </span>
-                    </div>
-                  </div>
-                  <a
-                    href={STORE_CONTACT.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3.5 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white font-semibold text-xs whitespace-nowrap transition-colors"
-                  >
-                    @{STORE_CONTACT.instagramHandle}
-                  </a>
                 </div>
               </div>
             )}
 
-            {/* Tab 3: Care Guide */}
-            {activeTab === 'care' && (
-              <div className="space-y-4 animate-in fade-in duration-200 text-xs sm:text-sm text-ivory-800 leading-relaxed">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-ivory-50 border border-ivory-200">
-                    <h5 className="font-bold text-maroon-900 mb-1">What to Avoid</h5>
-                    <ul className="list-disc list-inside space-y-1 text-ivory-700">
-                      <li>Direct exposure to perfumes, deodorant, and hairspray</li>
-                      <li>Wearing during swimming, workouts, or heavy dishwashing</li>
-                      <li>Harsh chemical cleaners or boiling water</li>
-                    </ul>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-ivory-50 border border-ivory-200">
-                    <h5 className="font-bold text-maroon-900 mb-1">How to Preserve Shine</h5>
-                    <ul className="list-disc list-inside space-y-1 text-ivory-700">
-                      <li>Gently wipe with soft muslin or microfiber after wearing</li>
-                      <li>Store individually in the provided velvet pouch</li>
-                      <li>Keep in an airtight zip container away from direct sunlight</li>
-                    </ul>
-                  </div>
+            {activeTab === 'research' && (
+              <div className="space-y-4 text-sm leading-relaxed text-soil-700">
+                <p className="text-xs sm:text-sm leading-relaxed">
+                  {product.artisanStory}
+                </p>
+                <div className="p-4 rounded-xl bg-soil-50 border border-soil-200 text-xs text-soil-600">
+                  <strong className="block text-soil-900 font-bold mb-1">
+                    {language === 'en' ? 'From Farmer to Farmer Philosophy:' : 'ರೈತನಿಂದ ರೈತನಿಗೆ ತತ್ವ:'}
+                  </strong>
+                  {language === 'en'
+                    ? 'Born out of extensive field observations in Dharwad, Karnataka by researcher Gourishankar Karoshi to create sustainable, low-input high-yield organic manure for farmers.'
+                    : 'ರೈತರ ನೈಜ ಕಷ್ಟಗಳು ಮತ್ತು ಹವಾಮಾನ ವೈಪರೀತ್ಯಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡಿ, ಕಡಿಮೆ ಖರ್ಚಿನಲ್ಲಿ ಗರಿಷ್ಠ ಇಳುವರಿ ಪಡೆಯಲು ಗೌರಿಶಂಕರ ಕರೋಶಿ ಅವರು ಧಾರವಾಡದಲ್ಲಿ ರೂಪಿಸಿದ ನೈಸರ್ಗಿಕ ಕೃಷಿ ಮಾದರಿ.'}
                 </div>
               </div>
             )}
           </div>
 
-          {/* Related Products Showcase */}
+          {/* Related Products Grid */}
           {relatedProducts.length > 0 && (
-            <div className="space-y-6 pt-8 border-t border-gold-200">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="font-serif text-2xl font-bold text-maroon-950">
-                    Complementary Handcrafted Bangles
-                  </h3>
-                  <p className="text-xs sm:text-sm text-ivory-800">
-                    Curated designs that pair seamlessly with {product.name}
-                  </p>
-                </div>
-
-                <Link
-                  href="/#catalog"
-                  className="text-xs font-bold text-maroon-800 hover:text-maroon-950 underline underline-offset-4"
-                >
-                  View All Bangles →
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="space-y-6 pt-4">
+              <h2 className="text-2xl font-bold text-soil-950">
+                {language === 'en' ? 'Related Organic Manure Products' : 'ಇತರ ಸಂಬಂಧಿತ ಗೊಬ್ಬರಗಳು'}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {relatedProducts.map((rel) => (
                   <ProductCard key={rel.id} product={rel} />
                 ))}
@@ -484,7 +440,8 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
         </div>
       </div>
 
-      <SizeGuideModal isOpen={isSizeGuideOpen} onClose={() => setIsSizeGuideOpen(false)} />
+      {/* Guide Modal */}
+      <SizeGuideModal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
     </>
   );
 }

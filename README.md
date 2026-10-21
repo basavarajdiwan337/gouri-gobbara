@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ಗೌರಿ ಗೊಬ್ಬರ (Gouri Gobbara) — Natural Organic Manure Platform
 
-## Getting Started
+An e-commerce showcase and direct WhatsApp ordering website for **ಗೌರಿ ಗೊಬ್ಬರ (Gouri Gobbara)**, developed by agricultural researcher and innovator **Gourishankar Karoshi** (Dharwad, Karnataka).
 
-First, run the development server:
+Built around the philosophy of *"ರೈತನಿಂದ ರೈತನಿಗೆ"* (From Farmer to Farmer) and *"ಕಡಿಮೆ ನೀರು, ಅಧಿಕ ಇಳುವರಿ"* (Less Water, Higher Yield).
 
+---
+
+## 🌟 Key Features
+
+* **Direct WhatsApp Ordering**: Frictionless ordering flow with automated itemized messages sent directly to the business without complex payment gateway hurdles.
+* **Dual Market Catalogue**:
+  * **Agricultural Bulk (40 kg HDPE sacks)** for commercial field crops and orchards.
+  * **Gouri Garden (5 kg tote bags)** tailored for urban terrace and potted gardening.
+* **Application & Dosage Guide**: Interactive crop dosage chart and 6-point garden metric reference modal.
+* **Secure Admin Portal (`/admin`)**: Protected with server-side PIN verification, rate limiting, and product inventory management.
+* **High Performance**: Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Cloudflare OpenNext.
+
+---
+
+## 🚀 Getting Started
+
+### 1. Install Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env.local`:
+```bash
+cp .env.example .env.local
+```
+Configure your settings:
+* `ADMIN_PIN`: Set your secure administrative PIN for `/admin` (Default: `7890`).
+* `NEXT_PUBLIC_WHATSAPP_NUMBER`: Set your business WhatsApp number with country code (e.g. `919742187421`).
+* `NEXT_PUBLIC_SUPABASE_URL` & `SUPABASE_SECRET_KEY`: Set your isolated Gouri Gobbara Supabase project credentials.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*(Note: The storefront works immediately out of the box with resilient in-memory product data if Supabase is not yet connected).*
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Run the Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Verification & Build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To run TypeScript verification and production build:
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To build for Cloudflare Workers via OpenNext:
+```bash
+npm run build:worker
+```
